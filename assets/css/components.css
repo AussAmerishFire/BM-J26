@@ -1,0 +1,331 @@
+/* Shared reading components.
+   The idea: a well-kept ledger. Notes sit on the page, fine rules separate them, figures line up,
+   and the double rule appears only under a page title and a final total.
+
+   What each treatment means, so a reader learns it once:
+     no box                 notes, lists, questions, pros and cons, definitions, accounts
+     two gold rules         an exam tip
+     grey fill              a formula to learn, or a text you are given to read
+     gold fill and a star   a formula printed in the Data Booklet, so you are given it in the exam
+     unit colour fill       a real example, applied
+   A .card has no box at all, so nothing here can become a box inside a box. */
+
+/* ── 1. UNIT COLOUR FOR A WHOLE PAGE ─────────── */
+.page{--ui-gap:40px}
+#page-home,#page-mock,#page-p1,#page-p3,#page-nov,#page-tools,#page-formulas,#page-defs{--u:var(--ink);--u-soft:var(--tint)}
+#page-unit1{--u:var(--u1);--u-soft:var(--u1-soft)}
+#page-unit2{--u:var(--u2);--u-soft:var(--u2-soft)}
+#page-unit3{--u:var(--u3);--u-soft:var(--u3-soft)}
+#page-unit4{--u:var(--u4);--u-soft:var(--u4-soft)}
+#page-unit5{--u:var(--u5);--u-soft:var(--u5-soft)}
+
+/* ── 2. PAGE ─────────────────────────────────── */
+#main{margin-left:var(--sidebar)}
+.page{display:none;max-width:1176px;margin:0 auto;padding:56px 56px 120px 104px}   /* the wide left margin holds the section numbers */
+.page.active{display:block}
+
+.page-eyebrow,.uchip{display:block;font-family:var(--ui);font-size:17px;font-weight:700;letter-spacing:0;line-height:1.3;color:var(--u);margin:0 0 6px}
+.page-title{font-family:var(--display);font-size:var(--fs-h1);font-weight:700;letter-spacing:-.022em;line-height:1.08;color:var(--ink);
+  position:relative;padding-bottom:25px;margin:0 0 22px}
+/* the signature: 3px, a 3px gap, 1px */
+.page-title::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;border-top:3px solid var(--u);border-bottom:1px solid var(--u)}
+.page-subtitle{font-size:18px;line-height:1.55;color:var(--muted);max-width:var(--measure);margin:0 0 var(--s6)}
+.page-subtitle + .section-title{margin-top:var(--s7)}
+
+/* ── 3. HEADINGS ─────────────────────────────── */
+.section-title{position:relative;font-family:var(--display);font-size:var(--fs-h2);font-weight:700;letter-spacing:-.012em;line-height:1.2;
+  color:var(--ink);margin:var(--s8) 0 var(--s4);padding-top:18px}
+.section-title::before{content:"";position:absolute;top:0;left:0;right:0;border-top:1px solid var(--rule)}
+.s-num{font-family:var(--figures);font-size:.72em;font-weight:500;letter-spacing:-.03em;color:var(--u);margin-right:12px;white-space:nowrap}
+.part-head{font-family:var(--display);font-size:clamp(28px,3.6vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.12;
+  color:var(--ink);margin:112px 0 10px}
+.part-head + .section-title,.part-sub + .section-title{margin-top:var(--s6)}
+.part-sub{font-size:var(--fs-body);color:var(--muted);max-width:var(--measure);margin:0 0 var(--s4)}
+.sub-title{font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--ink);margin:40px 0 10px}
+.section-title + .sub-title,.part-head + .sub-title{margin-top:var(--s5)}
+.card > .sub-title:first-child,.card-grid > .sub-title:first-child{margin-top:0}
+
+@media(min-width:1180px){
+  /* section numbers hang in the margin, like the reference column of a ledger */
+  .section-title::before{left:-64px}
+  .section-title > .s-num{position:absolute;right:100%;top:18px;margin-right:16px;font-size:16px;line-height:33px}
+}
+
+/* ── 4. RUNNING TEXT ─────────────────────────── */
+.para{color:var(--ink2);line-height:1.62;max-width:var(--measure);margin:0 0 14px}
+.para.muted{color:var(--muted);font-size:16px}
+.good,.para.good{color:var(--pos)}
+.bad{color:var(--neg)}
+.page p strong,.page li strong,.page td strong{color:var(--ink)}
+:where(.page :is(p,li,td) a:not([class])){color:var(--accent);text-underline-offset:3px}
+.small-list,:where(.page ul:not([class])){color:var(--ink2);line-height:1.58;max-width:var(--measure);padding-left:20px;margin:0 0 14px}
+.small-list li,.card > ul:not([class]) > li{margin-bottom:6px}
+.small-list li::marker,.card > ul:not([class]) > li::marker{color:var(--u)}
+
+.steps{list-style:none;counter-reset:s;max-width:calc(var(--measure) + 44px);margin:12px 0 20px}
+.steps li{counter-increment:s;position:relative;padding:11px 0 11px 44px;color:var(--ink2);line-height:1.58;border-bottom:1px solid var(--line2)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:11px;width:26px;text-align:right;font-family:var(--figures);font-size:16px;line-height:1.7;color:var(--u)}
+
+/* a link that takes you to the notes: small text, full-size target */
+.more-link{display:inline-block;padding:11px 0;margin:-11px 0;font-size:var(--fs-small);font-weight:700;line-height:22px;color:var(--accent);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.more-link:hover{text-decoration-thickness:2px}
+
+/* ── 5. GROUPS AND COLUMNS ───────────────────── */
+/* A card is only a group: a heading and some space. */
+.card{margin:0 0 var(--s5);min-width:0}
+.card > :last-child{margin-bottom:0}
+.card + .card{margin-top:var(--s7)}
+
+/* Columns fit themselves to the room they have. A fine rule stands between two columns and
+   disappears when they stack: it is drawn outside the left edge, where clip-path cuts it off. */
+.card-grid{--gap:var(--ui-gap);--min:340px;--cols:2;display:grid;gap:36px var(--gap);margin:var(--s5) 0;align-items:start;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(var(--min),calc((100% - (var(--cols) - 1)*var(--gap))/var(--cols)))),1fr));
+  clip-path:inset(-8px)}
+.card-grid.cols3{--cols:3;--min:240px}
+.card-grid > *{min-width:0;margin:0}
+.card-grid > .card{position:relative;align-self:stretch;margin:0}
+.card-grid > .card::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gap)/-2);border-left:1px solid var(--line)}
+.card-grid:not(:has(> .card)){--gap:16px;row-gap:16px;align-items:stretch}
+.card-grid:has(> .statement),.card-grid:has(> .tbl-wrap){--gap:48px;row-gap:48px;align-items:start}
+
+/* ── 6. TABLES ───────────────────────────────── */
+.tbl-wrap{overflow-x:auto;overscroll-behavior-x:contain;margin:var(--s5) 0;position:relative}
+.card .tbl-wrap{margin:var(--s4) 0}
+.card-grid > .tbl-wrap{margin:0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:var(--fs-table)}
+th{background:var(--tint);color:var(--ink);font-size:var(--fs-small);font-weight:700;text-align:left;vertical-align:bottom;line-height:1.35;padding:11px 14px;border-bottom:1px solid var(--line)}
+td{color:var(--ink2);vertical-align:top;line-height:1.5;padding:12px 14px;border-bottom:1px solid var(--line2)}
+tr:last-child > td{border-bottom-color:var(--line)}
+table:not(:has(th)) tr:first-child > td{border-top:1px solid var(--line)}
+.num-col{text-align:right;font-family:var(--figures);white-space:nowrap}
+td.num-col{font-size:.95em;letter-spacing:-.01em}
+.page td.num-col strong,.page td.num-col b{font-weight:500}   /* the heaviest weight the figures font has */
+th.num-col{font-family:var(--ui);white-space:normal}
+.th-note{display:block;font-weight:400;color:var(--muted)}
+td.num-col.neg{padding-right:calc(14px - 1ch)}   /* the closing bracket hangs, so the digits line up */
+.ftable td{vertical-align:middle}
+.ftable td:first-child{vertical-align:top}
+.group-row > td{font-weight:700;color:var(--ink);padding-top:18px}
+.total-row > td{font-weight:700;color:var(--ink)}
+.total-row > td.num-col{font-weight:500;position:relative}
+.total-row > td.num-col::before{content:"";position:absolute;top:0;right:5px;left:max(5px,calc(100% - 12ch));border-top:1px solid var(--rule)}   /* one line under each column, as an accountant rules it */
+td.indent{padding-left:30px}
+/* a table with totals is an account: no lines between rows, only the rules that mean something */
+.tbl-wrap table:has(.total-row) td{padding-top:7px;padding-bottom:7px;border-bottom:0}
+.tbl-wrap table:has(.total-row) .group-row > td{padding-top:18px}
+.tbl-wrap table:has(.total-row) tr:last-child > td{border-bottom:1px solid var(--line)}
+.forecast tr:last-child > td{padding-bottom:18px!important;border-bottom:0!important}
+.forecast tr:last-child > td.num-col::after{content:"";position:absolute;right:5px;left:max(5px,calc(100% - 12ch));bottom:4px;height:7px;border-top:3px solid var(--u);border-bottom:1px solid var(--u)}
+
+/* More to the side: ui.js adds these only while the box really scrolls */
+.scroll-hint{display:flex;align-items:center;gap:8px;position:sticky;left:0;width:max-content;font-size:14px;line-height:1.4;color:var(--muted);padding:0 0 8px}
+.scroll-hint svg{width:20px;height:10px;flex:none}
+.more-right{border-right:1px solid var(--faint)}   /* the cut edge */
+.stick-first tr > :first-child:not([colspan]){position:sticky;left:0;z-index:1}
+.stick-first table:not(:has(.total-row)) tr > :first-child:not([colspan]){border-right:1px solid var(--line)}
+.stick-first tr > td:first-child:not([colspan]){background:var(--bg)}
+
+/* ── 7. ACCOUNTS, AS PUBLISHED ───────────────── */
+.statement{overflow-x:auto;margin:var(--s5) 0;max-width:600px}
+.statement-head{padding:0 0 10px;border-bottom:1px solid var(--rule)}
+.statement-head .title{font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--ink)}
+.statement-head .note{font-size:var(--fs-small);color:var(--muted)}
+.statement td{padding:6px 0;border-bottom:0;line-height:1.45}
+.statement td.num-col{padding-left:20px;padding-right:1ch;width:1%;min-width:10ch}
+.statement td.num-col.neg{padding-right:0}
+.statement td.indent{padding-left:18px}
+.statement .group-row > td{padding-top:20px}
+.statement .total-row > td{padding-top:7px;padding-bottom:9px}
+.statement .total-row > td.num-col::before{left:0;right:0}
+.statement .total-row + tr:not(.total-row):not(.group-row) > td{padding-top:10px}
+/* the finished total */
+.statement tr:last-child > td{padding-bottom:16px}
+.statement tr:last-child > td.num-col{position:relative}
+.statement tr:last-child > td.num-col::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:7px;border-top:3px solid var(--u);border-bottom:1px solid var(--u)}
+
+/* ── 8. FORMULAS ─────────────────────────────── */
+.formula-block{background:var(--tint);border-radius:var(--radius);padding:18px 22px;margin:var(--s4) 0;color:var(--ink2);min-width:0}
+.formula-block.booklet{background:var(--gold-soft)}
+.booklet-tag{display:block;font-size:14px;font-weight:700;line-height:1.3;color:var(--gold);margin-bottom:10px}
+.star{color:var(--gold)}
+/* Set as running text, not flex: a long expression then wraps between words, and "=" keeps hold of what follows it */
+.eq{font-size:19px;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+.eq > * + *,.eq-body > * + *,.eq-line > * + *{margin-left:.42em}
+.eq > .frac + span{display:inline-block}
+.eq > .equals{color:var(--muted)}
+.formula-block > .eq > span:first-child:has(+ .equals){display:block;font-weight:700;margin-bottom:6px}
+.formula-block > .eq > span:first-child:has(+ .equals) + .equals{margin-left:0}
+/* "= fraction × 100" keeps its shape: in a narrow box the words inside the fraction wrap, not the sum */
+.formula-block > .eq:has(> .equals + .frac){display:grid;grid-template-columns:auto auto auto minmax(0,1fr);align-items:center;column-gap:9px}
+.formula-block > .eq:has(> .equals + .frac) > *{margin-left:0}
+.formula-block > .eq:has(> .equals + .frac) > :first-child{grid-column:1/-1}
+.formula-block > .eq > .label{grid-column:2/-1}
+.eq-line{display:block}
+.eq-line > .frac + span{display:inline-block}
+.eq-line + .eq-line{margin:12px 0 0}
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.25;margin-top:3px;margin-bottom:3px}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 8px 5px}
+.frac .den{padding:5px 8px 0}
+.eq .label,.eq .eq-note{font-size:var(--fs-small);color:var(--muted)}
+.eq.sm{font-size:17px}
+/* three results from one worked example: heading and remark on the left, working on the right */
+.card-grid.results{display:block}
+.results > .card{padding:22px 0;border-top:1px solid var(--line)}
+@media(min-width:1100px){.results > .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);grid-template-rows:auto 1fr;column-gap:40px}
+  .results .formula-block{grid-column:2;grid-row:1/3;margin:0}}
+.formula-note{font-size:16px;line-height:1.55;color:var(--ink2);margin-top:12px;max-width:var(--measure)}
+.formula-note strong{color:var(--ink)}
+
+/* ── 9. EXAMPLES, TIPS, GIVEN TEXTS ──────────── */
+/* fill runs the full width, the words stop at a comfortable line */
+.case-box,.exam-tip,.stimulus{border-radius:var(--radius);margin:var(--s5) 0;color:var(--ink2);line-height:1.58;
+  padding:20px max(24px,calc(100% - var(--measure) - 24px)) 22px 24px}
+.case-box{background:var(--u-soft)}
+.exam-tip{max-width:var(--measure);padding:14px 0 16px;border-radius:0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.stimulus{background:var(--tint)}
+.case-box strong,.exam-tip strong,.stimulus strong{color:var(--ink)}
+.case-label,.tip-label,.stim-label{font-size:var(--fs-body);font-weight:700;line-height:1.35;margin-bottom:5px;color:var(--ink)}
+.case-label{color:color-mix(in srgb,var(--u) 85%,var(--ink))}   /* a little darker, to stay readable on its own tint */
+.tip-label{color:var(--gold)}
+.case-box p + p,.stimulus p + p{margin-top:10px}
+.card .case-box,.card .stimulus{margin:var(--s4) 0;padding:16px 20px 18px}
+
+/* ── 10. FOR AND AGAINST, SET OUT AS A T-ACCOUNT ── */
+.ad-grid{--gap:40px;display:grid;gap:var(--s5) var(--gap);margin:var(--s4) 0 var(--s5);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(190px,calc((100% - var(--gap))/2))),1fr));clip-path:inset(-8px)}
+.card .ad-grid{--gap:28px}
+.ad-grid > *,.ad-box{min-width:0;margin:0}
+.ad-box{position:relative}
+.ad-box + .ad-box::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--gap,0px)/-2);border-left:1px solid var(--rule)}
+:not(.ad-grid):not(.card-grid) > .ad-box + .ad-box{margin-top:var(--s5)}
+:not(.ad-grid):not(.card-grid) > .ad-box + .ad-box::before{display:none}
+.ad-box h5{font-size:var(--fs-body);font-weight:700;line-height:1.35;padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.ad-box.adv h5{color:var(--pos)}
+.ad-box.dis h5{color:var(--neg)}
+.page .ad-box ul{list-style:none;padding:0;margin:0}
+.ad-box li{position:relative;padding:5px 0 5px 22px;color:var(--ink2);line-height:1.5;max-width:var(--measure)}
+.ad-box li::before{position:absolute;left:0;top:5px;font-family:var(--figures);font-weight:500}
+.ad-box.adv li::before{content:"+";color:var(--pos)}
+.ad-box.dis li::before{content:"\2212";color:var(--neg)}
+
+/* ── 11. DEFINITIONS ─────────────────────────── */
+/* term beside meaning when there is room, above it when there is not */
+.def-grid{margin:var(--s4) 0 var(--s5)}
+.def-card{display:flex;flex-wrap:wrap;gap:2px 28px;padding:13px 0;border-bottom:1px solid var(--line2);break-inside:avoid}
+.def-card:last-child{border-bottom:0}
+.def-card .term{flex:1 1 210px;font-weight:700;line-height:1.5;color:var(--u)}
+.def-card .defn{flex:999 1 min(100%,25em);color:var(--ink2);line-height:1.55;max-width:var(--measure)}
+
+/* ── 12. QUESTIONS WITH FOLDED ANSWERS ───────── */
+.qa{border-bottom:1px solid var(--line)}
+.qa-tools{margin:0 0 4px -10px}
+:not(.qa) + .qa{border-top:1px solid var(--line)}
+/* not flex: bold words and badges inside a question must stay in the sentence */
+.qa > summary{display:block;position:relative;cursor:pointer;list-style:none;padding:14px 64px 14px 32px;min-height:var(--tap);line-height:1.5;color:var(--ink)}
+.qa > summary::-webkit-details-marker{display:none}
+.qa > summary::before{content:"";position:absolute;left:4px;top:21px;width:9px;height:9px;border:solid var(--u);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform var(--t-fast) var(--ease)}
+.qa[open] > summary::before{transform:translateY(-2px) rotate(45deg)}
+.qa > summary:hover{background:var(--tint)}
+.qa .marks{position:absolute;right:8px;top:14px;font-size:var(--fs-small);font-weight:700;line-height:25px;color:var(--muted);white-space:nowrap}
+.qa[open] > summary{font-weight:700}
+.qa .ans{padding:2px 0 24px 32px;color:var(--ink2);line-height:1.62;max-width:calc(var(--measure) + 32px)}
+.qa .ans strong{color:var(--ink)}
+
+/* notes that are not on the revised syllabus: labelled and folded away */
+.off-tag{display:inline-block;font-family:var(--ui);font-size:14px;font-weight:700;letter-spacing:0;line-height:22px;color:var(--muted);background:var(--tint);
+  border-radius:4px;padding:1px 8px;margin-left:8px;vertical-align:.2em}
+.section-title[data-off]{color:var(--muted)}
+.section-title[data-off] .s-num{color:var(--muted)}
+.off-wrap > summary{position:relative;display:block;width:fit-content;min-height:var(--tap);padding:10px 12px 10px 28px;list-style:none;cursor:pointer;font-weight:700;line-height:24px;color:var(--accent)}
+.off-wrap > summary::-webkit-details-marker{display:none}
+.off-wrap > summary::before{content:"";position:absolute;left:4px;top:17px;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform var(--t-fast) var(--ease)}
+.off-wrap[open] > summary::before{transform:translateY(-2px) rotate(45deg)}
+.off-wrap > summary:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ── 13. FORMULA SHEET ───────────────────────── */
+.fs-banner{font-size:var(--fs-body);color:var(--ink2);max-width:var(--measure);margin-bottom:var(--s6)}
+.fs-group{margin:var(--s7) 0}
+.fs-title{font-size:var(--fs-h3);font-weight:700;line-height:1.35;margin-bottom:12px}
+/* one row per formula: name, equals sign, expression. The equals signs line up down the page. */
+.fs-group > .para{margin-top:12px}
+.fs-grid{border-radius:var(--radius);overflow:hidden;background:var(--tint)}
+.fs-grid:has(> .booklet){background:var(--gold-soft)}
+.fs-grid > .formula-block{position:relative;background:none;border-radius:0;margin:0;padding:18px 22px}
+.fs-grid > .formula-block + .formula-block{border-top:1px solid var(--bg)}
+.fs-grid .eq{display:grid;grid-template-columns:220px 16px minmax(0,1fr);gap:0 12px;align-items:center;font-size:20px}
+.fs-grid .eq > *{margin:0!important}
+.fs-grid .eq-body{display:flex;align-items:center;gap:0 9px}   /* when space is short the words in a fraction wrap, not the sum */
+.fs-grid .eq-body > *{margin:0}
+.fs-grid .label{flex:none}
+.fs-grid .booklet-tag{position:absolute;right:22px;top:18px;margin:0;line-height:27px}
+.fs-grid > .booklet .eq{padding-right:130px}
+.fs-grid .formula-note{margin:8px 0 0 260px}
+.discount{max-width:640px}
+/* judged by the room the group has, because the sidebar comes and goes */
+.fs-group{container-type:inline-size}
+@container (max-width:780px){
+  .fs-grid .booklet-tag{position:static;margin-bottom:4px}
+  .fs-grid > .booklet .eq{padding-right:0}
+}
+@container (max-width:600px){
+  .fs-grid > .formula-block{padding:16px 18px}
+  .fs-grid .eq{grid-template-columns:14px minmax(0,1fr);gap:6px 8px;font-size:18px}
+  .fs-grid .eq > :first-child{grid-column:1/-1}
+  .fs-grid .eq-body{gap:0 7px}
+  .fs-grid .frac .num,.fs-grid .frac .den{padding-left:4px;padding-right:4px}
+  .fs-grid .label{flex:0 1 auto}
+  .fs-grid .formula-note{margin-left:0}
+}
+
+/* ── 14. SMALL PARTS ─────────────────────────── */
+.hl-badge{display:inline-block;font-family:var(--ui);font-size:13px;font-weight:700;letter-spacing:0;line-height:18px;color:var(--ink);
+  border:1.5px solid currentColor;border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:.12em;white-space:nowrap}
+.section-title .hl-badge{font-size:14px;margin-left:8px;vertical-align:.3em}
+.ff-bar{display:inline-block;height:8px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.toc{columns:220px 3;column-gap:32px;margin:0 0 var(--s7);border-top:1px solid var(--line)}
+.toc a{display:flex;align-items:center;min-height:var(--tap);padding:6px 0;line-height:1.35;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2);break-inside:avoid}
+.toc a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ── 15. OLD INLINE STYLES ───────────────────── */
+/* Older notes carry their own sizes; lift them to the shared scale until the page owner removes them */
+.page [style*="font-size:11px"],.page [style*="font-size:12px"],.page [style*="font-size:12.5px"],.page [style*="font-size:13px"]{font-size:16px!important;line-height:1.55!important}
+.page [style*="font-size:14px"]{font-size:16px!important}
+.page p[style*="font-size"]{max-width:var(--measure)}
+.page [style*="font-family:'Inter'"]{font-family:inherit!important}
+.page [style*="rgba(0,212,255"]{background:none!important}
+
+/* ── 16. SCROLLBARS ──────────────────────────── */
+html{scrollbar-color:var(--line) transparent}
+.tbl-wrap,.statement,.diagram-wrap{scrollbar-color:var(--faint) transparent;scrollbar-width:thin}
+
+/* ── 17. SMALLER SCREENS ─────────────────────── */
+@media(max-width:1179px){.page{padding-left:48px;padding-right:48px}}
+@media(max-width:900px){#main{margin-left:0}.page{padding:36px 32px 104px}}
+@media(max-width:640px){
+  .page{--ui-gap:24px;padding:26px 20px 96px}
+  .page-title{padding-bottom:21px;margin-bottom:18px}
+  .page-subtitle{font-size:17px;margin-bottom:28px}
+  .section-title{margin-top:60px;padding-top:16px}
+  .sub-title{margin-top:34px}
+  .part-head{margin-top:80px}
+  .case-box,.stimulus,.formula-block,.card .case-box,.card .stimulus{padding:16px 18px 18px}
+  .eq{font-size:18px}
+  th,td{padding-left:10px;padding-right:10px}
+  td.num-col.neg{padding-right:calc(10px - 1ch)}
+  /* a table with four or more columns scrolls instead of squeezing its words */
+  table:has(tr > :nth-child(4)) :is(th,td):not(.num-col):not([colspan]){min-width:8.5em}
+  .qa > summary{padding-left:26px;padding-right:44px}
+  .qa .marks{right:0}
+  .qa .ans{padding-left:0}
+}
+
+@media print{
+  .page-title::after{border-color:var(--ink)}
+  .case-box,.stimulus,.formula-block{border:1px solid var(--line)}
+  .case-box,.exam-tip,.stimulus,.formula-block,.statement,tr,.def-card{break-inside:avoid}
+  .section-title,.sub-title,.fs-title{break-after:avoid}
+  .scroll-hint,.qa-tools{display:none}
+  .tbl-wrap,.statement,.diagram-wrap{overflow:visible}
+}

@@ -1,0 +1,31 @@
+<footer class="site-foot">Built by Jonathan</footer>
+</div><!-- /main -->
+<button id="totop" type="button">Back to top</button>
+<dialog id="sec-panel" aria-labelledby="sec-panel-title">
+  <div class="sec-box">
+    <div class="sec-head"><span id="sec-panel-title">On this page</span><button class="tb-btn" type="button" data-close aria-label="Close the section list"><svg class="ico" aria-hidden="true"><use href="#ico-close"/></svg></button></div>
+    <div class="sec-scroll"></div>
+  </div>
+</dialog>
+<dialog id="palette" aria-label="Search the notes">
+  <div class="pal-box">
+    <div class="pal-bar">
+      <svg class="ico" aria-hidden="true"><use href="#ico-search"/></svg>
+      <input id="pal-input" type="text" inputmode="search" enterkeyhint="go" role="combobox" aria-label="Search the notes" aria-controls="pal-list" aria-expanded="false" aria-autocomplete="list" aria-describedby="pal-help" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Topic, formula, term or company">
+      <button class="tb-btn" type="button" data-close aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="#ico-close"/></svg></button>
+    </div>
+    <div id="pal-list" role="listbox" aria-label="Search results"></div>
+    <div class="pal-foot" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+    <span id="pal-help" class="sr-only">Use the up and down keys to move through the results, and Enter to open one.</span>
+    <div id="pal-status" class="sr-only" role="status"></div>
+  </div>
+</dialog>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/shell.js" defer></script>
+<script src="assets/js/search.js" defer></script>
+<script src="assets/js/ui.js" defer></script>
+<script src="assets/js/diagrams.js" defer></script>
+<script src="assets/js/study.js" defer></script>
+<script src="assets/js/home.js" defer></script>
+</body>
+</html>

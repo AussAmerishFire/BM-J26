@@ -1,0 +1,225 @@
+/* Diagrams.
+   One drawing system for every figure:
+     ink            structure and text
+     --dg-c         the unit colour, only for the thing being taught
+     --dg-area      flat areas, no outlines
+     pos and neg    only for profit and loss
+   Drawings sit straight on the page and line up with the text column. The only box is the tray that holds the controls. */
+
+/* ── 1. TOKENS ───────────────────────────────── */
+.diagram-wrap{
+  --dg-c:var(--u,var(--accent));
+  --dg-area:color-mix(in srgb,var(--dg-c) 14%,var(--bg));      /* flat fill behind text */
+  --dg-area2:color-mix(in srgb,var(--dg-c) 24%,var(--bg));     /* one step stronger, when order matters */
+  --dg-area0:color-mix(in srgb,var(--dg-c) 7%,var(--bg));      /* one step lighter */
+  --dg-bar:color-mix(in srgb,var(--dg-c) 61%,var(--bg));       /* a quiet bar that still stands out from the page */
+  --dg-profit:color-mix(in srgb,var(--pos) 11%,var(--bg));
+  --dg-loss:color-mix(in srgb,var(--neg) 13%,var(--bg));
+  --dg-thick:2.75; --dg-mid:1.5; --dg-thin:1;
+}
+#page-tools .diagram-wrap,#page-nov .diagram-wrap{--dg-c:var(--accent)}
+:root[data-theme="dark"] .diagram-wrap{
+  --dg-area:color-mix(in srgb,var(--dg-c) 19%,var(--bg)); --dg-area2:color-mix(in srgb,var(--dg-c) 31%,var(--bg)); --dg-area0:color-mix(in srgb,var(--dg-c) 11%,var(--bg));
+  --dg-profit:color-mix(in srgb,var(--pos) 20%,var(--bg)); --dg-loss:color-mix(in srgb,var(--neg) 18%,var(--bg)); --dg-bar:color-mix(in srgb,var(--dg-c) 50%,var(--bg))}
+
+/* ── 2. FRAME ────────────────────────────────── */
+.diagram-wrap{margin:var(--s5) 0 var(--s6);max-width:var(--measure);min-width:0}
+.card-grid > .diagram-wrap{margin:0}
+.dg-scroll{overflow-x:auto;container-type:inline-size;container-name:dg}
+.dg-scroll:focus-visible{outline-offset:4px}
+.dg-hint{font-size:var(--fs-min);color:var(--muted);margin:var(--s2) 0 0}
+
+/* A drawing is --w units wide. It never shrinks so far that a 14.2 unit label drops under 11px, and labels are
+   set to about 15px on screen however large the drawing is: --cw is the width of the frame, in steps. */
+.dg{--cw:390;--fs:min(14.2px,calc(15.5px*var(--w)/var(--cw)));
+  display:block;width:100%;height:auto;min-width:calc(var(--w)*.777px);overflow:visible}
+@container dg (min-width:440px){.dg{--cw:490}}
+@container dg (min-width:540px){.dg{--cw:590} .dg .d-x{font-size:calc(var(--fs)*1.3)}}
+@container dg (min-width:640px){.dg{--cw:690}}
+@container dg (min-width:730px){.dg{--cw:760}}
+
+/* ── 3. DRAWING PARTS ────────────────────────── */
+.dg text{font-family:var(--ui);font-size:var(--fs);fill:var(--ink)}
+.dg .d-h{font-weight:700;font-size:calc(var(--fs)*1.07)}
+.dg .d-b{font-weight:700}
+.dg .d-q{fill:var(--muted)}                       /* quiet: axis numbers, second lines */
+.dg .d-c{fill:var(--dg-c)}
+.dg .d-n{font-family:var(--figures)} .dg .d-n.d-b{font-weight:500}
+.dg .d-pos{fill:var(--pos)} .dg .d-neg{fill:var(--neg)}
+.dg .d-halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+
+.dg .l{fill:none;stroke:var(--ink);stroke-width:var(--dg-mid);stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.dg .l-c{stroke:var(--dg-c);stroke-width:var(--dg-thick)}
+.dg .l-k{stroke-width:2.5}
+.dg .l-q{stroke:var(--faint)}
+.dg .l-ax{stroke:var(--muted);stroke-width:var(--dg-thin)}
+.dg .l-grid{stroke:var(--line);stroke-width:var(--dg-thin);stroke-linecap:butt}
+.dg .l-dash{stroke-dasharray:5 5;stroke-linecap:butt}
+.dg .l-dot{stroke-dasharray:1 5}
+
+.dg .a{fill:var(--dg-area)} .dg .a2{fill:var(--dg-area2)} .dg .a-bar{fill:var(--dg-bar)} .dg .a-c{fill:var(--dg-c)}
+.dg .a-profit{fill:var(--dg-profit)} .dg .a-loss{fill:var(--dg-loss)}
+.dg .a-bg{fill:var(--bg)}
+.dg .n{fill:var(--bg);stroke:var(--ink);stroke-width:var(--dg-mid);vector-effect:non-scaling-stroke}      /* a node: square or circle */
+.dg .p{fill:var(--ink);stroke:var(--bg);stroke-width:2;vector-effect:non-scaling-stroke}                   /* a point on a line */
+.dg .p-c{fill:var(--dg-c)}
+
+/* ── 4. FIGURES MADE OF TEXT (CSS grid) ──────── */
+.dg-t{display:grid;color:var(--ink);font-size:var(--fs-small);line-height:1.4}
+.dg-t p{margin:0;max-width:none}
+.dg-t .t-h{font-weight:700;font-size:var(--fs-body);line-height:1.25;margin-bottom:var(--s1)}
+.dg-t .t-d{color:var(--ink2)}
+.dg-t .t-ax{font-weight:700}
+.dg-t .t-q{color:var(--ink2)}
+
+/* arrows: a line that fills its grid cell, with a head at the far end */
+.dg-arrow{position:relative;display:block;height:10px;color:var(--ink);min-width:12px}
+.dg-arrow::before{content:'';position:absolute;left:0;right:1px;top:50%;border-top:2px solid currentColor;transform:translateY(-50%)}
+.dg-arrow::after{content:'';position:absolute;right:1px;top:50%;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;
+  transform:translateY(-50%) rotate(45deg)}
+
+/* two by two */
+.dg-mx{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dg-mx .t-cell{background:var(--dg-area);padding:16px 18px 18px;min-height:116px}
+.dg-mx .t-eg{margin-top:var(--s2)}
+.dg-mx .v0{background:var(--dg-area0)} .dg-mx .v2{background:var(--dg-area2)}
+.dg-mx.has-axes{grid-template-columns:22px 22px repeat(2,minmax(0,1fr))}
+.dg-mx .t-side{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;align-self:stretch;line-height:20px}
+.dg-mx .t-under{text-align:center}
+
+.dg-stake{grid-template-areas:"py hi ks kp" "py hi kse kpe" "py lo me ki" "py lo mee kie" ". . xl xh" ". . xt xt";row-gap:0}
+.dg-stake .t-cell{min-height:0;padding-bottom:0}
+.dg-stake .t-ex{min-height:60px;padding-top:var(--s2);padding-bottom:18px}
+.dg-stake .g-me,.dg-stake .g-ki,.dg-stake .g-lo{margin-top:6px}
+.dg-stake .g-xl,.dg-stake .g-xh{padding-top:6px}
+
+.dg-ansoff{grid-template-columns:44px repeat(2,minmax(0,1fr));grid-template-areas:". c1 c2" "r1 a b" "r2 c d" ". risk risk"}
+.dg-ansoff .g-r1,.dg-ansoff .g-r2{line-height:1.25;display:flex;align-items:center;justify-content:center}
+.dg-risk{display:flex;align-items:center;gap:var(--s3);padding-top:6px;font-weight:700;color:var(--dg-c)}
+.dg-risk .dg-arrow{flex:1;color:var(--dg-c)}
+
+.dg-bcg{grid-template-areas:"py hi a b" "py lo c d" ". . xh xl" ". . xt xt"}
+
+.g-ks{grid-area:ks}.g-kp{grid-area:kp}.g-me{grid-area:me}.g-ki{grid-area:ki}.g-kse{grid-area:kse}.g-kpe{grid-area:kpe}.g-mee{grid-area:mee}.g-kie{grid-area:kie}
+.g-py{grid-area:py}.g-hi{grid-area:hi}.g-lo{grid-area:lo}.g-xl{grid-area:xl}.g-xh{grid-area:xh}.g-xt{grid-area:xt}
+.g-a{grid-area:a}.g-b{grid-area:b}.g-c{grid-area:c}.g-d{grid-area:d}.g-c1{grid-area:c1}.g-c2{grid-area:c2}.g-r1{grid-area:r1}.g-r2{grid-area:r2}.g-risk{grid-area:risk}
+
+/* distribution channels: every row uses the same columns, so a missing middleman leaves a longer arrow */
+.dg-chan{row-gap:var(--s5)}
+.dg-chan .t-row{display:grid;align-items:center;row-gap:var(--s2);
+  grid-template-columns:minmax(0,1fr) minmax(16px,.42fr) minmax(0,1fr) minmax(16px,.42fr) minmax(0,1fr) minmax(16px,.42fr) minmax(0,1fr)}
+.dg-chan .t-h{grid-column:1/4;margin:0;grid-row:1}
+.dg-chan .t-d{grid-column:4/-1;grid-row:1;text-align:right}
+.dg-chan .t-node{grid-row:2;background:var(--dg-area);padding:10px 2px;text-align:center;font-weight:700}
+.dg-chan .is-mid{background:var(--dg-area2)}
+.dg-chan .dg-arrow{grid-row:2;margin:0 5px}
+.dg-chan .k1{grid-column:1}.dg-chan .k3{grid-column:3}.dg-chan .k5{grid-column:5}.dg-chan .k7{grid-column:7}
+.dg-chan .s24{grid-column:2/5}.dg-chan .s26{grid-column:2/7}.dg-chan .s2{grid-column:2}.dg-chan .s4{grid-column:4}.dg-chan .s6{grid-column:6}
+
+/* before, during, after */
+.dg-time{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s5)}
+.dg-time .t-phase{position:relative;padding-top:30px}
+.dg-time .t-phase::before{content:'';position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;background:var(--dg-c)}
+.dg-time .t-phase .dg-arrow{position:absolute;left:20px;right:-18px;top:5px}
+.dg-time .t-when{text-transform:lowercase;font-weight:700;color:var(--dg-c)}
+.dg-time .t-when::first-letter{text-transform:uppercase}
+.dg-time .t-d{margin-top:6px}
+.dg-time .t-loop{grid-column:1/-1;position:relative;margin:18px calc(33.3% - 22px) 0 5px;padding:0 12px 10px;text-align:center;
+  border:dashed var(--ink);border-width:0 1.5px 1.5px;color:var(--ink);min-height:64px;display:flex;align-items:flex-end;justify-content:center}
+.dg-time .t-loop::before{content:'';position:absolute;left:-1px;top:0;width:8px;height:8px;border:solid var(--ink);border-width:2px 0 0 2px;
+  transform:translate(-50%,-1px) rotate(45deg)}
+
+/* organisation charts: two drawings side by side, one above the other on a phone */
+.dg-org{display:grid;gap:var(--s3) var(--s5);grid-template-columns:repeat(2,minmax(0,1fr));font-size:var(--fs-small);line-height:1.45;color:var(--ink2)}
+.dg-org p{margin:0}
+.dg-org .dg{min-width:0;--cw:360}
+
+@container dg (max-width:520px){
+  .dg-mx .t-cell{padding:12px 10px 14px}
+  .dg-stake .t-cell{padding-bottom:0}
+  .dg-stake .t-ex{padding-top:6px;padding-bottom:12px}
+  .dg-mx.has-axes{grid-template-columns:20px 20px repeat(2,minmax(0,1fr));column-gap:4px}
+  .dg-ansoff{grid-template-columns:40px repeat(2,minmax(0,1fr));gap:4px}
+  .dg-chan .t-row{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr)}
+  .dg-chan .t-h{grid-column:1/-1}
+  .dg-chan .t-d{grid-column:1/-1;grid-row:3;text-align:left}
+  .dg-chan .t-node{font-size:var(--fs-min);letter-spacing:-.01em}
+  .dg-chan .dg-arrow{margin:0 2px}
+  .dg-time{grid-template-columns:minmax(0,1fr);row-gap:var(--s4)}
+  .dg-time .t-phase{padding:0 0 0 28px}
+  .dg-time .t-phase::before{top:5px}
+  .dg-time .t-phase .dg-arrow{left:1px;right:auto;top:26px;bottom:-14px;height:auto;width:10px;min-width:0}
+  .dg-time .t-phase .dg-arrow::before{left:50%;right:auto;top:0;bottom:1px;border-top:0;border-left:2px solid currentColor;transform:translateX(-50%)}
+  .dg-time .t-phase .dg-arrow::after{left:50%;right:auto;top:auto;bottom:1px;transform:translateX(-50%) rotate(135deg)}
+  .dg-time .t-loop{margin:0;padding:10px 0 0 28px;border:0;min-height:0;text-align:left;justify-content:flex-start}
+  .dg-time .t-loop::before{left:6px;top:14px;transform:rotate(45deg)}
+  .dg-time .t-loop::after{content:'';position:absolute;left:5px;top:14px;height:18px;border-left:2px solid var(--ink);margin-left:4px}
+}
+@container dg (min-width:430px) and (max-width:640px){.dg-org .dg{--cw:430}}
+@container dg (max-width:640px){
+  .dg-org{grid-template-columns:minmax(0,1fr)}
+  .dg-org > *{max-width:440px}
+  .dg-org .o-n1{order:1}.dg-org .o-flat{order:2;margin-top:var(--s4)}.dg-org .o-n2{order:3}
+}
+
+/* ── 5. SMALL THINGS ON THE SIX PAGES ────────── */
+.dg-note{color:var(--muted);font-weight:400}
+.section-title .dg-note{font-family:var(--ui);font-size:var(--fs-small);letter-spacing:0;line-height:1.4}
+.page strong.dg-rev{color:var(--u)}
+.eq.at-end{justify-content:flex-end}
+.ff-bar.good{background:var(--pos)} .ff-bar.bad{background:var(--neg)}
+.ff-bar.w2{width:40px} .ff-bar.w3{width:60px} .ff-bar.w4{width:80px} .ff-bar.w5{width:100px}
+
+/* ── 6. CONTROLS ─────────────────────────────── */
+.dg-off,.dg-gone{display:none!important}
+.dg .dg-plain.l{stroke:var(--ink);stroke-width:var(--dg-mid)}
+.dg text.dg-plain{fill:var(--ink)}
+.dg .is-neg{stroke:var(--neg)}
+.dg .is-end{fill:var(--ink);font-weight:700}
+
+.dg-ui{margin-top:var(--s4)}
+.dg-ui.is-open{background:var(--tint);border-radius:var(--radius);padding:var(--s4)}
+.dg-row{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.dg-row[hidden],.dg-try[hidden]{display:none}
+.dg-ui .btn[aria-expanded="true"],.dg-ui .btn[aria-pressed="true"]{background:var(--raised);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dg-ui.is-open .dg-row:not([hidden]) + .dg-row:not([hidden]){margin-top:var(--s3)}
+.dg-say{color:var(--ink);line-height:1.5;max-width:var(--measure);margin:0}
+.is-open > .dg-say:not(:empty){margin-top:var(--s3)}
+.dg-row:not([hidden]) + .dg-say:not(:empty){min-height:3em}      /* the page moves less between a short step and a long one */
+
+.dg-try{margin-top:var(--s4)}
+.dg-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s2) var(--s5)}
+.dg-slider{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:var(--s3)}
+.dg-name{font-size:var(--fs-small);font-weight:700;color:var(--ink);margin:0}
+.dg-slider output{font-family:var(--figures);font-weight:500;color:var(--ink)}
+.dg-slider input{grid-column:1/-1;width:100%;height:var(--tap);margin:0;accent-color:var(--dg-c);cursor:pointer}
+.dg-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--s3) var(--s4);margin:var(--s4) 0;padding-top:var(--s4);border-top:1px solid var(--line)}
+.dg-results dt{font-size:var(--fs-small);color:var(--ink2)}
+.dg-results dd{margin:0;font-weight:700;font-size:var(--fs-h3);line-height:1.35;color:var(--ink)}
+.dg-results dd.good{color:var(--pos)} .dg-results dd.bad{color:var(--neg)}
+.dg-results dd.dg-work{font-family:var(--figures);font-weight:400;font-size:var(--fs-min);color:var(--muted);line-height:1.45}
+.dg-why{max-width:var(--measure);margin:0 0 var(--s4);min-height:3.2em;color:var(--ink)}
+.dg-pick{margin:var(--s2) 0 var(--s4)}
+.dg-slider + .dg-row{margin-top:var(--s3)}
+.dg-row[hidden] + .dg-say + .dg-try{margin-top:var(--s4)}
+.dg-row.dg-pick{gap:6px}
+.dg-pick .btn{width:var(--tap);padding:0}
+@media (max-width:640px){.dg-ui .dg-row:not(.dg-pick) .btn{padding:0 10px}}
+.dg-key{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-small);color:var(--ink2);margin:0 0 var(--s4)}
+.dg-key span{display:inline-flex;align-items:center;gap:var(--s2)}
+.k-bar{width:22px;height:12px;border-radius:2px;background:var(--dg-bar)} .k-bar.k-c{background:var(--dg-c)}
+.k-float{width:22px;height:12px;border:solid var(--ink);border-width:0 2px 0 0;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+
+/* organisation charts: what is not being explained steps back */
+.dg-band{opacity:0}
+.dg-org[data-show] :is(.l,.a-c,[data-b]){opacity:.22}
+.dg-org[data-show="levels"] :is(.a-c,.dg-band,[data-b="levels"]),
+.dg-org[data-show="span"] :is([data-span],[data-b="span"]),
+.dg-org[data-show="chain"] [data-chain]{opacity:1}
+.dg-org[data-show="span"] .l[data-span],.dg-org[data-show="chain"] .l[data-chain]{stroke-width:3}
+
+@media (prefers-reduced-motion:no-preference){
+  .dg-org :is(.l,.a-c,.dg-band,[data-b]){transition:opacity var(--t-base) var(--ease)}
+  .dg [data-task]{transition:x var(--t-base) var(--ease),width var(--t-base) var(--ease)}
+}
+@media print{.dg-ui,.dg-hint{display:none!important}.dg-off{display:inline!important}}

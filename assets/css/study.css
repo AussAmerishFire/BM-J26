@@ -1,0 +1,225 @@
+/* Study tools: flashcards, formula quiz, self-marking, weak list, progress, timer.
+   One sign for a rating everywhere: empty circle (no idea, missed), half (unsure, partly), full (known, got it). */
+:root{
+  --st-card:300px;                         /* height of a card, so the buttons under it stay in one place */
+  --st-col:680px;                          /* width of a round */
+  --st-term:clamp(28px,4.4vw,42px);
+  --st-press:54px;                         /* the buttons pressed most often */
+}
+.st-sign{display:inline-flex;flex:none;color:var(--st-m)}
+.st-sign svg{width:16px;height:16px;display:block}
+.r2{--st-m:var(--pos);--st-soft:var(--pos-soft)}
+.r1{--st-m:var(--gold);--st-soft:var(--gold-soft)}
+.r0{--st-m:var(--neg);--st-soft:var(--neg-soft)}
+.st-h{font-family:var(--display);font-size:var(--fs-h2);font-weight:700;letter-spacing:-.012em;line-height:1.2;color:var(--ink);margin:0}
+.st-lead{color:var(--ink2);max-width:var(--measure);margin:6px 0 0}
+.st-note{color:var(--muted);font-size:var(--fs-small);margin-top:var(--s3)}
+.st-blocked{max-width:var(--measure);margin:0 0 var(--s5);padding:12px 16px;background:var(--gold-soft);border-radius:var(--radius);font-size:var(--fs-small);color:var(--ink)}
+.st-textlink{display:inline;padding:10px 0;margin:-10px 0;border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.st-textlink:hover{text-decoration-thickness:2px}
+[data-mount] [hidden]{display:none}
+
+/* ── 1. CHOOSING A DECK ──────────────────────── */
+[data-mount="flashcards"],[data-mount="formula-quiz"]{container:st-tool / inline-size}
+.st-panel{margin:0 0 var(--s7)}
+.st-decks{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:var(--s4) 0 0;min-width:0;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:hidden}
+.st-decks.is-two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:var(--st-col)}
+.st-deck{--u:var(--ink);--u-soft:var(--tint);position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;gap:0 9px;
+  padding:13px 12px 15px;cursor:pointer;transition:background var(--t-fast) var(--ease)}
+.st-deck.u1{--u:var(--u1);--u-soft:var(--u1-soft)} .st-deck.u2{--u:var(--u2);--u-soft:var(--u2-soft)} .st-deck.u3{--u:var(--u3);--u-soft:var(--u3-soft)}
+.st-deck.u4{--u:var(--u4);--u-soft:var(--u4-soft)} .st-deck.u5{--u:var(--u5);--u-soft:var(--u5-soft)}
+.st-deck::before{content:"";position:absolute;top:12px;bottom:12px;left:-1px;border-left:1px solid var(--line)}
+.st-deck input{width:17px;height:17px;margin-top:4px;accent-color:var(--u);cursor:pointer}
+.st-deck-name{font-weight:700;line-height:25px;color:var(--u)}
+.st-deck-sub,.st-deck-n{grid-column:2;font-size:var(--fs-small);line-height:1.4}
+.st-deck-sub{color:var(--ink2)}
+.st-deck-n{color:var(--muted);margin-top:2px}
+.st-deck:hover{background:var(--tint)}
+.st-deck:has(:checked){background:var(--u-soft)}
+.st-deck:has(:checked)::before,.st-deck:has(:checked) + .st-deck::before{border-color:transparent}
+.st-deck:has(:focus-visible){outline:3px solid var(--accent);outline-offset:-3px}
+.st-deck input:focus-visible{outline:none}
+.st-extra{display:flex;align-items:center;gap:10px;min-height:var(--tap);margin-top:var(--s2);width:fit-content;max-width:100%;font-size:var(--fs-small);color:var(--ink2);cursor:pointer}
+.st-extra input{width:18px;height:18px;flex:none;accent-color:var(--ink)}
+.st-go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s3)}
+.st-go .btn{min-height:48px;padding:6px 22px;font-size:var(--fs-body);line-height:1.3}
+.st-plan{font-size:var(--fs-small);color:var(--muted);max-width:46ch;line-height:1.45}
+.st-plan:empty{display:none}
+
+@container st-tool (max-width:740px){
+  .st-decks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .st-deck:nth-child(n+5){border-top:1px solid var(--line)}       /* the legend is the first child */
+  .st-decks.is-two .st-deck:nth-child(n){border-top:0}
+}
+@container st-tool (max-width:460px){
+  .st-decks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-deck:nth-child(n+4){border-top:1px solid var(--line)}
+  .st-decks.is-two{grid-template-columns:1fr}
+  .st-decks.is-two .st-deck + .st-deck{border-top:1px solid var(--line)}
+}
+
+/* ── 2. A ROUND ──────────────────────────────── */
+@media screen{
+  /* the answers are further down the page, so the rest of it waits until the round is over */
+  .page.st-testing > :not(.st-live):not(:has(.st-live)){display:none}
+}
+.st-round{--u:var(--ink);--u-soft:var(--tint);max-width:var(--st-col);margin:0 auto}
+.st-round.u1{--u:var(--u1);--u-soft:var(--u1-soft)} .st-round.u2{--u:var(--u2);--u-soft:var(--u2-soft)} .st-round.u3{--u:var(--u3);--u-soft:var(--u3-soft)}
+.st-round.u4{--u:var(--u4);--u-soft:var(--u4-soft)} .st-round.u5{--u:var(--u5);--u-soft:var(--u5-soft)}
+.st-bar{display:flex;align-items:center;gap:var(--s2) var(--s4);margin-bottom:var(--s3)}
+.st-where{flex:1;min-width:0;font-size:var(--fs-body);line-height:1.3;color:var(--u)}
+.st-left{font-size:var(--fs-small);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.st-leave{margin-right:-10px}
+
+/* the card lies on the rest of the deck: two edges show while two or more are left, then one, then none.
+   The front is in the unit colour, the back is white paper with a ruled heading line */
+.st-stack{position:relative;margin-bottom:34px}
+.st-stack::before,.st-stack::after{content:"";position:absolute;height:40px;background:var(--u-soft);border-bottom:1.5px solid var(--u);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.st-stack::before{left:24px;right:24px;bottom:-17px}
+.st-stack::after{left:12px;right:12px;bottom:-9px}
+.st-stack[data-under="1"]::before,.st-stack[data-under="0"]::before,.st-stack[data-under="0"]::after{display:none}
+.st-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--st-card);padding:var(--s6);
+  background:var(--u-soft);border:1.5px solid var(--u);border-radius:var(--radius-lg);text-align:center;animation:st-deal var(--t-base) var(--ease)}
+.st-term{font-family:var(--display);font-size:var(--st-term);font-weight:700;letter-spacing:-.018em;line-height:1.12;color:var(--ink);max-width:100%;overflow-wrap:break-word}
+/* turned over: the term moves up to the heading line of the card, the answer sits under the rule */
+.st-card.is-turned{align-items:stretch;justify-content:flex-start;text-align:left;padding:0;background:var(--card);animation-name:st-turn}
+.is-turned .st-term{font-size:23px;line-height:1.25;letter-spacing:-.012em;padding:20px var(--s6) 15px;border-bottom:1px solid var(--u)}
+.st-card .st-answer{flex:1;display:flex;flex-direction:column;justify-content:center;padding:var(--s5) var(--s6);font-size:21px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.st-formula .eq{font-size:20px;line-height:1.4}
+.st-formula .formula-note{font-size:var(--fs-small)}
+/* Movement starts from a card you can already read, so nothing is lost if it never plays */
+@keyframes st-deal{from{transform:translate(18px,-6px) rotate(1.2deg)}}
+@keyframes st-turn{from{transform:perspective(1100px) rotateX(-32deg)}}
+
+.st-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.st-actions .btn{min-height:var(--st-press);font-size:var(--fs-body);line-height:1.2;padding:6px 10px}
+.st-pick .st-sign{transition:transform var(--t-fast) var(--ease)}
+.st-pick[aria-pressed="true"],.st-pick:active{background:var(--st-soft);border-color:var(--st-m)}
+/* after "Show definition" the finger is still where "Unsure" appears: it must not look chosen */
+@media(hover:none){.st-pick:not([aria-pressed="true"]):not(:active):hover{background:var(--card);border-color:var(--line)}}
+.st-pick:active .st-sign{transform:scale(1.25)}
+.st-key{display:none;min-width:24px;padding:0 6px;border:1px solid currentColor;border-radius:4px;font-family:var(--ui);font-size:13px;font-weight:400;line-height:20px;text-align:center}
+@media(hover:hover) and (pointer:fine){.st-key{display:inline-block}}
+
+/* ── 3. THE END OF A ROUND ───────────────────── */
+.st-over{list-style:none;margin:var(--s4) 0 var(--s4);border-top:1px solid var(--rule)}
+.st-over li{--u:var(--ink);display:flex;flex-wrap:wrap;gap:4px 32px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.st-over li.u1{--u:var(--u1)} .st-over li.u2{--u:var(--u2)} .st-over li.u3{--u:var(--u3)} .st-over li.u4{--u:var(--u4)} .st-over li.u5{--u:var(--u5)}
+.st-over-t{flex:1 1 210px}
+.st-over .st-over-t strong{display:block;line-height:1.4;color:var(--u)}
+.st-over-d{flex:999 1 min(100%,25em);max-width:var(--measure);color:var(--ink2);line-height:1.55}
+.st-was{display:flex;align-items:center;gap:7px;margin-top:3px;font-size:var(--fs-small);color:var(--muted)}
+.st-was .st-sign svg{width:14px;height:14px}
+.st-to{display:inline-block;padding:11px 0;margin-bottom:-9px;font-size:var(--fs-small);font-weight:700;line-height:22px;color:var(--accent);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.st-to:hover{text-decoration-thickness:2px}
+.st-knew{max-width:var(--measure);font-size:var(--fs-small);color:var(--muted);margin-bottom:var(--s4)}
+
+/* ── 4. MARKING YOUR OWN ANSWERS ─────────────── */
+.st-self{max-width:var(--measure);margin:0 0 var(--s3);font-size:var(--fs-small);color:var(--muted)}
+.st-state{display:flex;align-items:center;gap:7px;margin-top:2px;font-size:14px;font-weight:400;line-height:1.5;color:var(--muted)}
+.st-state::after{content:attr(data-text)}
+.st-state.is-rated{color:var(--ink2)}
+.st-state .st-sign svg{width:14px;height:14px}
+.qa[open] .st-state:not(.is-rated){display:none}
+.st-marking{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+.st-ask,.st-total{font-weight:700;color:var(--ink)}
+.st-total{font-variant-numeric:tabular-nums}
+.st-picks{display:flex;flex-wrap:wrap;gap:8px}
+.st-picks .btn{padding:0 16px}
+.st-none[aria-pressed="true"]{background:var(--neg-soft);border-color:var(--neg)}
+.st-point{display:flex;gap:14px;align-items:flex-start;min-height:var(--tap);padding:10px 0;border-bottom:1px solid var(--line2);cursor:pointer}
+.st-point:first-child{padding-top:4px}
+.st-point:last-child{border-bottom:0}
+.st-point input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:var(--pos);cursor:pointer}
+.st-point:has(:checked){color:var(--ink)}
+.st-rest{margin-top:var(--s2)}
+
+/* ── 5. HOME ─────────────────────────────────── */
+[data-mount="weak-list"]:not(:empty){display:block;margin-top:var(--s7)}
+.st-weak{list-style:none;margin-top:var(--s3);border-top:1px solid var(--rule)}
+.st-weak li{--u:var(--ink);border-bottom:1px solid var(--line2)}
+.st-weak li.u1{--u:var(--u1)} .st-weak li.u2{--u:var(--u2)} .st-weak li.u3{--u:var(--u3)} .st-weak li.u4{--u:var(--u4)} .st-weak li.u5{--u:var(--u5)}
+.st-weak a{display:grid;grid-template-columns:16px minmax(0,auto) minmax(0,1fr);align-items:baseline;gap:0 12px;min-height:48px;padding:11px 0;color:var(--ink);text-decoration:none}
+.st-weak .st-sign{align-self:start;margin-top:6px}
+.st-weak li strong{color:var(--u);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.st-weak li a:hover strong{text-decoration-thickness:2px}
+.st-weak-k{min-width:0;font-size:var(--fs-small);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-invite{color:var(--ink2);max-width:var(--measure);margin-top:6px}
+
+[data-mount="progress"]:not(:empty){display:block;margin-bottom:var(--s7)}
+.st-progress{width:100%;margin-top:var(--s3);font-size:var(--fs-body)}
+.st-progress tr{--u:var(--ink)}
+.st-progress tr.u1{--u:var(--u1)} .st-progress tr.u2{--u:var(--u2)} .st-progress tr.u3{--u:var(--u3)} .st-progress tr.u4{--u:var(--u4)} .st-progress tr.u5{--u:var(--u5)}
+.st-progress th,.st-progress td{background:none;border:0;border-bottom:1px solid var(--line2);padding:0 0 0 40px;text-align:left;vertical-align:middle}
+.st-progress th:first-child{padding-left:0}
+.st-progress thead th{font-size:var(--fs-small);font-weight:400;color:var(--muted);padding-bottom:7px;border-bottom:1px solid var(--rule)}
+.st-progress td{width:29%}
+.st-progress tbody a{display:flex;align-items:center;min-height:46px;color:var(--u);font-weight:700;text-decoration:none;line-height:1.3}
+.st-progress tbody a:hover{text-decoration:underline;text-underline-offset:4px}
+.st-cell{display:flex;align-items:center;gap:14px}
+.st-num{flex:none;min-width:5em;color:var(--muted);font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.st-num b{color:var(--ink);font-size:var(--fs-body)}
+.st-track{flex:1;height:5px;background:var(--raised)}
+.st-fill{display:block;height:100%;background:var(--u)}
+.st-saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:52px;font-size:var(--fs-small);color:var(--muted)}
+.st-saved p{margin-right:16px}
+.st-saved .quiet{margin-left:-10px}
+.st-saved strong{color:var(--ink)}
+.st-wipe{border-color:var(--neg);color:var(--neg)}
+.st-wipe:hover{background:var(--neg-soft);border-color:var(--neg)}
+
+/* ── 6. EXAM TIMER ───────────────────────────── */
+[data-mount="timer"]:not(:empty){margin:var(--s4) 0 var(--s5)}
+.st-timer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;min-height:64px;padding:8px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg)}
+.st-clock{font-family:var(--figures);font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
+.st-says{color:var(--ink2);font-weight:700}
+.st-says:empty{display:none}
+.st-length{display:flex;align-items:center;gap:8px;font-size:var(--fs-small);color:var(--muted)}
+.st-length input{width:76px;min-height:var(--tap);padding:0 8px;text-align:center;border:1.5px solid var(--faint);border-radius:8px;background:var(--bg);color:var(--ink);font-size:var(--fs-body);font-variant-numeric:tabular-nums}
+.st-timer-b{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.is-last .st-clock,.is-last .st-says{color:var(--gold)}
+/* while it runs it stays in view above the questions */
+[data-mount="timer"].is-on{position:sticky;top:var(--bar);z-index:20}
+[data-mount="timer"].is-on::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-64px;right:0;background:var(--bg)}   /* covers the rules that start in the margin */
+html:has(.page.active > .is-on){scroll-padding-top:calc(var(--bar) + 92px)}
+
+/* ── 7. PHONES ───────────────────────────────── */
+@media(max-width:760px){
+  .st-progress thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .st-progress,.st-progress tbody{display:block}
+  .st-progress tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+  .st-progress tbody tr:first-child{border-top:1px solid var(--rule)}
+  .st-progress tbody th{grid-column:1 / -1}
+  .st-progress th,.st-progress td{display:block;width:auto;padding:0;border:0}
+  .st-progress td::before{content:attr(data-what);display:block;font-size:14px;line-height:1.4;color:var(--muted)}
+  .st-cell{flex-direction:column;align-items:stretch;gap:5px}
+  .st-track{flex:0 0 5px}
+  .st-saved{padding-top:var(--s2)}
+  .st-weak a{grid-template-columns:16px minmax(0,1fr)}
+  .st-weak-k{grid-column:2}
+}
+@media(max-width:640px){
+  .st-go .btn{flex:1 1 100%}
+  /* a round fills the screen: the card takes the room there is, the buttons stay under the thumb */
+  .page.st-testing{padding-top:10px;padding-bottom:14px}
+  .st-round{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar) - 26px)}
+  .st-bar{flex-wrap:wrap;gap:0 var(--s3);margin-bottom:var(--s2)}
+  .st-where{flex:1 1 100%;order:3;margin-bottom:var(--s2)}
+  .st-left{flex:1}
+  .st-stack{flex:1;display:flex;margin-bottom:28px}
+  .st-card{flex:1;width:100%;min-height:240px;padding:var(--s5)}
+  .is-turned .st-term{padding:18px var(--s5) 13px;font-size:21px}
+  .st-card .st-answer{padding:var(--s5);font-size:20px}
+  .st-actions{padding:8px 0 max(8px,env(safe-area-inset-bottom));gap:8px}
+  .st-actions .btn{min-height:60px;padding:6px 4px;font-size:16px;gap:6px}
+  .st-picks{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .st-picks .btn{padding:0 6px;gap:6px}
+  .st-clock{font-size:26px}
+  .st-timer{gap:4px 14px;min-height:60px}
+}
+/* very short screens: the card may be taller than the screen, so the buttons stay in view over it */
+@media(max-width:640px) and (max-height:620px){.st-actions{position:sticky;bottom:0;z-index:2;background:var(--bg)}}
+@media print{.st-marking,.st-self,.st-state,.st-blocked{display:none}}

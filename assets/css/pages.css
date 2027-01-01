@@ -1,0 +1,197 @@
+/* Home, mock plan, Paper 1 and Paper 3 only.
+   Shared classes (.section-title, .tbl-wrap, .qa …) are styled in components.css; this file only adds what these pages need. */
+:root{
+  --pg-headline:clamp(36px,6.2vw,66px);   /* home page headline: the one loud thing on the site */
+  --pg-numeral:clamp(44px,5vw,60px);      /* unit numbers in the contents list */
+  --pg-row:38px;                          /* contents rows with a mouse; --tap on touch screens */
+}
+@media(max-width:900px),(pointer:coarse){:root{--pg-row:var(--tap)}}
+
+/* ── 1. HOME ─────────────────────────────────── */
+.pg-home{container:home / inline-size}
+.pg-home [hidden]{display:none}
+.pg-home [data-mount]:empty{display:none}
+.pg-mount{margin-top:var(--s7)}
+.pg-h{font-family:var(--display);font-size:var(--fs-h2);font-weight:700;letter-spacing:-.012em;line-height:1.2;margin-bottom:var(--s4)}
+
+/* next step, search, exams */
+.pg-top{display:grid;gap:var(--s5) 56px}
+.pg-top > [data-mount="next-step"]{display:contents}
+.pg-headline{font-size:var(--pg-headline);line-height:1.02;letter-spacing:-.028em;word-spacing:.05em;margin:0}
+.pg-task h2{font-family:var(--display);font-size:var(--fs-h2);font-weight:700;letter-spacing:-.012em;line-height:1.2;margin-bottom:var(--s2)}
+.pg-task p{color:var(--ink2);font-size:18px;line-height:1.5;max-width:46ch}
+.pg-go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
+.pg-go .btn{min-height:48px;padding:6px 20px;font-size:var(--fs-body);line-height:1.3}
+.pg-go .btn.quiet{padding:6px 8px;margin-left:-8px;text-align:left;justify-content:flex-start}
+.pg-search{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 18px;text-align:left;cursor:text;
+  background:var(--bg);border:1.5px solid var(--faint);border-radius:var(--radius);color:var(--muted);font-size:18px;line-height:1.3;
+  transition:border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+.pg-search svg{width:22px;height:22px;flex:none;color:var(--ink)}
+.pg-search:hover{border-color:var(--ink);background:var(--tint)}
+
+/* the exams, set out as a financial statement: figures in columns, single rule above the total, double rule below */
+.pg-sheet{font-size:var(--fs-body)}
+.pg-sheet caption{text-align:left;font-size:var(--fs-h3);font-weight:700;line-height:1.3;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.pg-sheet caption span{display:block;font-size:var(--fs-small);font-weight:400;color:var(--muted)}
+.pg-sheet th,.pg-sheet td{padding:0;background:none;border:0;vertical-align:baseline;line-height:1.4}
+.pg-sheet thead th{padding:9px 0 0;font-size:var(--fs-small);font-weight:400;color:var(--muted)}
+.pg-sheet .pg-day th{padding:14px 0 0;font-size:var(--fs-small);color:var(--ink)}
+.pg-home .pg-sheet td a{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:var(--tap);padding:4px 0;color:var(--ink2);text-decoration:none}
+.pg-sheet td a b{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pg-sheet td a:hover b{text-decoration-thickness:2px}
+.pg-sheet .pg-fig{text-align:right;white-space:nowrap;padding-left:18px;width:1%}
+.pg-sheet td.pg-fig{font-family:var(--figures);word-spacing:-.3em;font-size:16px;color:var(--ink)}
+.pg-sheet .pg-total > *{position:relative;padding-top:8px;padding-bottom:17px;font-weight:700;color:var(--ink)}
+.pg-sheet .pg-total td.pg-fig{font-weight:500}
+.pg-sheet .pg-total .pg-fig::before,.pg-sheet .pg-total .pg-fig::after{content:"";position:absolute;left:18px;right:0;border-top:1px solid var(--rule)}
+.pg-sheet .pg-total .pg-fig::before{top:0}
+.pg-sheet .pg-total .pg-fig::after{bottom:0;height:7px;border-top-width:3px;border-bottom:1px solid var(--rule)}
+.pg-after{display:inline-flex;align-items:center;min-height:var(--tap);margin-top:6px;font-size:var(--fs-small);font-weight:700;color:var(--accent);
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.pg-after:hover{text-decoration-thickness:2px}
+
+@container home (min-width:760px){
+  .pg-top{grid-template-columns:minmax(0,1fr) minmax(0,368px);grid-template-rows:auto auto 1fr}
+  .pg-headline{grid-column:1 / -1;margin-bottom:var(--s3)}
+  .pg-task{grid-column:1}
+  .pg-search{grid-column:1;align-self:start;margin-top:var(--s2)}
+  .pg-exams{grid-column:2;grid-row:2 / span 2}
+}
+
+/* contents: a page from a good book. The topic number stands where a page number would */
+.pg-contents{margin-top:var(--s8)}
+.pg-unit{display:grid;gap:var(--s2) 40px;padding:22px 0 26px;border-top:1px solid var(--line)}
+.pg-contents .pg-h + .pg-unit{border-top-color:var(--rule)}
+.pg-unit h3{font-family:var(--display);font-size:24px;font-weight:700;letter-spacing:-.012em;line-height:1.18}
+.pg-unit h3 a{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;min-height:var(--tap);padding-top:9px;color:var(--ink);text-decoration:none}
+.pg-unit h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--u)}
+.pg-num{font-size:var(--pg-numeral);font-weight:800;letter-spacing:-.04em;line-height:.8;color:var(--u)}
+.pg-topics{list-style:none;min-width:0;padding-left:48px}
+.pg-home .pg-topics li a{display:flex;align-items:baseline;gap:10px;min-height:var(--pg-row);padding:5px 0;line-height:1.5;color:var(--ink2);text-decoration:none}
+.pg-topics a::before{content:"";order:1;flex:1;min-width:20px;border-bottom:2px dotted var(--line)}
+.pg-topics b{order:3;min-width:3ch;text-align:right;font-family:var(--figures);font-size:16px;font-weight:500;color:var(--u)}
+.pg-home .pg-topics li a:hover{color:var(--ink)}
+.pg-topics a:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+.pg-topics a:hover::before{border-color:var(--u)}
+.pg-done{order:2;flex:none;color:var(--pos)}
+.pg-done svg{display:block;width:16px;height:16px;transform:translateY(2px)}
+
+/* practice, reference and the key: quieter rows on the same two columns */
+.pg-list{margin-top:var(--s8)}
+.pg-rows{list-style:none}
+.pg-rows li,.pg-rows > div{display:grid;gap:0 40px;padding:6px 0;border-top:1px solid var(--line2);color:var(--ink2);line-height:1.5}
+.pg-rows li:first-child,.pg-rows > div:first-child{border-top-color:var(--rule)}
+.pg-home .pg-rows li a{display:flex;align-items:center;min-height:var(--tap);font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pg-rows a:hover{text-decoration-thickness:2px}
+.pg-rows li span,.pg-rows dd{max-width:56ch}
+.pg-rows li span{color:var(--muted);padding-bottom:8px}
+.pg-rows > div{padding:11px 0}
+.pg-rows dt{font-weight:700;color:var(--ink)}
+.pg-rows dt .hl-badge{margin-left:0}
+.pg-key{margin-top:var(--s7)}
+.pg-key .pg-h{font-family:var(--ui);font-size:var(--fs-h3);letter-spacing:0}
+
+@container home (min-width:640px){
+  .pg-topics{padding-left:0}
+  .pg-unit,.pg-rows li,.pg-rows > div{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .pg-rows li span{align-self:center;padding:8px 0}
+}
+@media(min-width:1180px){
+  /* unit numbers hang in the margin, like the section numbers on every other page */
+  .pg-unit h3 a{grid-template-columns:72px minmax(0,1fr);margin-left:-72px}
+}
+@media(max-width:640px){
+  .pg-go .btn.primary{width:100%}
+  .pg-contents,.pg-list{margin-top:56px}
+  .pg-unit h3 a{grid-template-columns:42px minmax(0,1fr)}
+  .pg-topics{padding-left:42px}
+  .pg-topics li a{gap:8px}
+}
+
+/* ── 2. MOCK PLAN ────────────────────────────── */
+#mk-papers{margin-top:40px}
+@media(min-width:1180px){.pg-papers :is(th,td):nth-child(-n+3){white-space:nowrap}}
+/* the plan is the loudest thing on the page: days in display type, one row per day */
+.pg-plan{margin:var(--s4) 0 0}
+.pg-plan th{background:none;padding:0 0 8px;color:var(--muted);font-weight:400;border-bottom:1px solid var(--rule)}
+.pg-plan td{padding:20px 0 22px;font-size:18px;line-height:1.55;border-bottom:1px solid var(--line)}
+.pg-plan td:first-child{width:196px;padding-right:20px;padding-left:16px}
+.pg-plan th:first-child{padding-left:16px}
+.pg-plan td:last-child{padding-right:16px}
+.pg-plan td:first-child strong{display:block;font-family:var(--display);font-size:26px;letter-spacing:-.015em;line-height:1.15}
+.pg-plan .more-link{font-size:inherit;line-height:24px;padding:10px 0;margin:-10px 0}
+.pg-part{display:block;max-width:62ch}
+.pg-part + .pg-part{margin-top:8px}
+.pg-today{background:var(--raised)}
+.pg-today > td:first-child{box-shadow:1px 0 0 var(--raised)}   /* closes the hairline browsers leave between cells */
+.pg-today-tag{display:inline-block;margin-top:9px;padding:2px 9px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:700;line-height:1.5}
+
+/* syllabus list: the box and the number are one large tick target, the topic name opens the notes */
+.syl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:var(--s6) 56px;margin:var(--s5) 0 var(--s7)}
+.syl-unit h3{font-size:var(--fs-h3);line-height:1.3;color:var(--u);padding-bottom:10px;border-bottom:1px solid var(--u)}
+.syl-list{list-style:none}
+.syl-list li{display:flex;align-items:stretch;border-bottom:1px solid var(--line2)}
+.syl-list label{display:flex;align-items:center;gap:12px;min-width:92px;min-height:48px;padding:0 12px 0 4px;cursor:pointer;
+  font-family:var(--figures);font-size:16px;border-radius:var(--radius);transition:background var(--t-fast) var(--ease)}
+.syl-list label:hover{background:var(--raised)}
+.syl-list label b{font-weight:500;color:var(--u)}
+.syl-list input{width:24px;height:24px;flex:none;cursor:pointer;accent-color:var(--u)}
+.syl .syl-list li a{flex:1;display:flex;align-items:center;padding:8px 0;line-height:1.35;color:var(--ink);text-decoration:none}
+.syl-list a:hover{text-decoration:underline;text-underline-offset:4px}
+.syl .syl-list li:has(input:checked) a{color:var(--muted)}
+#syl-count{color:var(--ink);white-space:nowrap}
+
+/* ── 3. QUESTIONS SET LIKE AN EXAM PAPER (mock drill, Paper 1, Paper 3) ── */
+/* number in its own column on the left, marks on the right, room to think in between */
+.pg-paper .qa > summary{padding:22px 76px 22px 68px;font-size:18px;line-height:1.5}
+.pg-paper .qa > summary::before{top:30px}
+.pg-paper .pg-qn{position:absolute;left:24px;width:32px;top:22px;text-align:right;font-family:var(--figures);font-weight:500}
+.pg-paper .qa .marks{top:22px;right:4px;line-height:27px;font-family:var(--figures);font-size:16px;font-weight:500;color:var(--ink)}
+.pg-paper .qa[open] > summary{font-weight:400}
+.pg-paper .qa .ans{padding:0 0 32px 68px;max-width:calc(var(--measure) + 68px)}
+.pg-marks{display:inline-block;font-weight:400;color:var(--muted)}
+
+.pg-facts td:first-child{min-width:6.6em}
+
+/* how the time divides up: the numbers match the steps underneath */
+.pg-timebar{display:flex;gap:2px;height:34px;margin:0 0 var(--s2);counter-reset:part}
+.pg-timebar i{flex:5 1 0;min-width:0;display:flex;align-items:center;justify-content:center;background:var(--raised);counter-increment:part;
+  font-family:var(--figures);font-size:14px;font-style:normal;color:var(--ink)}
+.pg-timebar i::before{content:counter(part)}
+.pg-timebar i:nth-child(1){flex-grow:10} .pg-timebar i:nth-child(2){flex-grow:45} .pg-timebar i:nth-child(4){flex-grow:25}
+
+.pg-slim :is(th,td):nth-child(2){text-align:right;padding-right:22px}
+/* mark schemes: the number of marks leads each row */
+.pg-scheme td:first-child strong{display:block;font-family:var(--display);font-size:26px;line-height:1.1;margin-bottom:3px}
+
+@media(max-width:640px){
+  .pg-plan td{font-size:var(--fs-body);padding-top:16px;padding-bottom:18px}
+  .pg-plan td:first-child{width:112px;padding-left:10px;padding-right:12px}
+  .pg-plan th:first-child{padding-left:10px}
+  .pg-plan td:last-child{padding-right:10px}
+  .pg-plan td:first-child strong{font-size:20px}
+  .syl-list label{min-height:52px}
+  /* the arrow sits under the number, so the question keeps its width */
+  .pg-paper .qa > summary{padding:18px 48px 18px 38px;font-size:var(--fs-body)}
+  .pg-paper .qa > summary::before{top:49px;left:5px}
+  .pg-paper .pg-qn{left:0;width:auto;top:18px}
+  .pg-paper .qa .marks{position:absolute;display:block;top:18px;right:0}
+  .pg-paper .qa .ans{padding-left:0}
+
+  /* the three papers stack instead of scrolling: name on the left, the facts beside it. role= in the HTML keeps it a table */
+  #page-mock .pg-papers :is(tbody,tr,td){display:block;min-width:0}
+  #page-mock .pg-papers tr:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #page-mock .pg-papers tr + tr{position:relative;padding:12px 0 12px 88px;border-bottom:1px solid var(--line)}
+  #page-mock .pg-papers td{padding:0;border:0}
+  #page-mock .pg-papers td:first-child{position:absolute;left:0;top:12px}
+  #page-mock .pg-papers td:nth-child(2){color:var(--ink);font-weight:700}
+
+  /* columns that hold only a number need no more room than that */
+  #page-p3 .pg-slim :is(th,td):nth-child(1){min-width:5.6em}
+  #page-p3 .pg-slim :is(th,td):nth-child(2){min-width:4em}
+}
+
+@media print{
+  .pg-today{background:none}
+  .pg-paper .qa{break-inside:avoid}
+}
