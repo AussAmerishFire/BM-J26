@@ -7,7 +7,7 @@
    Drawings sit straight on the page and line up with the text column. The only box is the tray that holds the controls. */
 
 /* ── 1. TOKENS ───────────────────────────────── */
-.diagram-wrap{
+.diagram-wrap,.orgt{
   --dg-c:var(--u,var(--accent));
   --dg-area:color-mix(in srgb,var(--dg-c) 14%,var(--bg));      /* flat fill behind text */
   --dg-area2:color-mix(in srgb,var(--dg-c) 24%,var(--bg));     /* one step stronger, when order matters */
@@ -18,7 +18,7 @@
   --dg-thick:2.75; --dg-mid:1.5; --dg-thin:1;
 }
 #page-tools .diagram-wrap,#page-nov .diagram-wrap{--dg-c:var(--accent)}
-:root[data-theme="dark"] .diagram-wrap{
+:root[data-theme="dark"] :is(.diagram-wrap,.orgt){
   --dg-area:color-mix(in srgb,var(--dg-c) 19%,var(--bg)); --dg-area2:color-mix(in srgb,var(--dg-c) 31%,var(--bg)); --dg-area0:color-mix(in srgb,var(--dg-c) 11%,var(--bg));
   --dg-profit:color-mix(in srgb,var(--pos) 20%,var(--bg)); --dg-loss:color-mix(in srgb,var(--neg) 18%,var(--bg)); --dg-bar:color-mix(in srgb,var(--dg-c) 50%,var(--bg))}
 
@@ -223,3 +223,17 @@
   .dg [data-task]{transition:x var(--t-base) var(--ease),width var(--t-base) var(--ease)}
 }
 @media print{.dg-ui,.dg-hint{display:none!important}.dg-off{display:inline!important}}
+
+/* ══ ORGANISATION CHARTS WITH WORDS: one box on top, a line down, and a row of boxes ══ */
+.orgt{--gap:6px;color:var(--ink);font-size:var(--fs-small);line-height:1.35;text-align:center;margin:0 0 var(--s3)}
+.orgt .o-top{position:relative;width:fit-content;margin:0 auto 32px;padding:8px 14px;background:var(--dg-area2);font-weight:700}
+.orgt .o-top::after{content:"";position:absolute;left:50%;top:100%;height:16px;border-left:2px solid var(--ink)}
+.orgt .o-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap)}
+.orgt .o-row > div{position:relative;padding:8px 2px;background:var(--dg-area)}
+.orgt .o-row strong,.orgt .o-row span{display:block}
+.orgt .o-row span{color:var(--ink2)}
+.orgt .o-row > div::before{content:"";position:absolute;left:50%;top:-16px;height:16px;border-left:2px solid var(--ink)}
+.orgt .o-row > div::after{content:"";position:absolute;top:-16px;left:calc(var(--gap)*-.5);right:calc(var(--gap)*-.5);border-top:2px solid var(--ink)}
+.orgt .o-row > div:first-child::after{left:50%}
+.orgt .o-row > div:last-child::after{right:calc(50% - 2px)}
+.dg .slice{stroke:var(--bg);stroke-width:2;vector-effect:non-scaling-stroke}

@@ -81,16 +81,16 @@
   <div class="diagram-wrap" data-dg="bcg">
   <div class="dg-scroll">
 <div class="dg-t dg-mx has-axes dg-bcg" role="img" aria-label="BCG matrix. High growth and high share: star. High growth and low share: question mark. Low growth and high share: cash cow. Low growth and low share: dog.">
-  <div class="t-cell g-a"><p class="t-h">Star</p><p class="t-d">High growth, high share</p><p class="t-d">Invest to keep lead</p><p class="t-eg">iPhone</p></div>
+  <div class="t-cell g-a"><p class="t-h">Star</p><p class="t-d">High growth, high share</p><p class="t-d">Invest to keep lead</p><p class="t-eg">AirPods, around 2020</p></div>
   <div class="t-cell g-b"><p class="t-h">Question Mark</p><p class="t-d">High growth, low share</p><p class="t-d">Invest heavily or divest</p><p class="t-eg">Apple Vision Pro</p></div>
-  <div class="t-cell g-c"><p class="t-h">Cash Cow</p><p class="t-d">Low growth, high share</p><p class="t-d">Harvest, fund Stars</p><p class="t-eg">MacBook</p></div>
+  <div class="t-cell g-c"><p class="t-h">Cash Cow</p><p class="t-d">Low growth, high share</p><p class="t-d">Harvest, fund Stars</p><p class="t-eg">iPhone</p></div>
   <div class="t-cell g-d"><p class="t-h">Dog</p><p class="t-d">Low growth, low share</p><p class="t-d">Divest / discontinue</p><p class="t-eg">iPod</p></div>
   <p class="t-ax t-under g-xt">Relative Market Share</p><p class="t-q t-under g-xh">High</p><p class="t-q t-under g-xl">Low</p>
   <p class="t-ax t-side g-py">Market Growth</p><p class="t-q t-side g-hi">High</p><p class="t-q t-side g-lo">Low</p>
 </div>
   </div>
 </div>
-  <div class="case-box"><div class="case-label">Applied, Apple's BCG Portfolio</div><p><strong>Star:</strong> iPhone (high share in still-growing premium smartphone market). <strong>Cash Cow:</strong> MacBook/iPad (mature market, strong share, funds R&amp;D). <strong>Question Mark:</strong> Vision Pro (new AR market, uncertain share). <strong>Dog:</strong> iPod (discontinued 2022, declining market, replaced by phones). A balanced portfolio uses Cash Cows to fund Stars and Question Marks.</p></div>
+  <div class="case-box"><div class="case-label">Applied, Apple's BCG Portfolio</div><p><strong>Cash cow:</strong> the iPhone. It leads a mature market and pays for everything else. <strong>Star:</strong> AirPods around 2020, when earbud sales were growing fast and Apple led the market. By 2026 that market had slowed, so AirPods are turning into a cash cow, just as the model predicts. <strong>Question mark:</strong> Vision Pro, with low sales in a new market. <strong>Dog:</strong> the iPod in its last years, before it was dropped in 2022. Products <strong>move</strong> around the matrix, so always say which year you mean.</p></div>
 
   <h2 class="section-title" id="tl-plan">Business Plan</h2>
   <p class="para">A written document that sets out what a business will do, how, and how it will make money. Owners use it to think the idea through, to <strong>raise finance</strong> and to check progress.</p>
@@ -167,6 +167,15 @@
     </div>
   </div>
 
+  <h3 class="sub-title">How to draw and solve one</h3>
+  <ol class="steps">
+    <li>Draw a <strong>square</strong> for the decision, with one line for each option. Write the cost on each line.</li>
+    <li>End each line with a <strong>circle</strong>, then draw one line for each thing that could happen. Write its probability and payoff. The probabilities from one circle must add up to 1.</li>
+    <li>At each circle, work out the expected value: multiply each payoff by its probability, and add them up. Launch: (0.6 × 500) + (0.4 × 100) = $340k.</li>
+    <li>Subtract the cost of the option: 340 − 200 = $140k.</li>
+    <li>Choose the highest net figure, and draw two short lines (//) across the option you reject.</li>
+  </ol>
+
   <h2 class="section-title" id="nt-stats">Descriptive Statistics</h2>
   <p class="para">Descriptive statistics turn a long list of numbers into a few that are easy to understand and compare.</p>
   <div class="card-grid cols2">
@@ -185,6 +194,89 @@
       <p class="para">The one-off 38 (perhaps a promotion week) pulls the <strong>mean</strong> above most weeks. The <strong>median</strong> (18) is a better guide to a "typical" week, which matters when planning stock or staff. Charts: bar charts compare categories, pie charts show shares of a whole, and infographics summarise data for stakeholders.</p>
     </div>
   </div>
+
+  <h3 class="sub-title">How to work out quartiles and standard deviation</h3>
+  <div class="card-grid cols2">
+    <div class="card">
+      <p class="para"><strong>Quartiles</strong></p>
+  <ol class="steps">
+    <li>Put the numbers in order: 12, 15, 15, 18, 20, 22, 38.</li>
+    <li>Find the median: <strong>18</strong>.</li>
+    <li>Q1 is the middle of the lower half (12, 15, 15): <strong>15</strong>.</li>
+    <li>Q3 is the middle of the upper half (20, 22, 38): <strong>22</strong>.</li>
+    <li>Interquartile range = Q3 − Q1 = 22 − 15 = <strong>7</strong>. It ignores the unusual 38, which the range does not.</li>
+  </ol>
+      <p class="para"><strong>Standard deviation</strong></p>
+  <ol class="steps">
+    <li>Find the mean: <strong>20</strong>.</li>
+    <li>Take the mean away from each number, and square the answer.</li>
+    <li>Add the squares: <strong>446</strong>.</li>
+    <li>Divide by how many numbers there are: 446 ÷ 7 = <strong>63.7</strong>.</li>
+    <li>Take the square root: √63.7 = <strong>7.98</strong>, so about 8.</li>
+  </ol>
+      <p class="para muted">A small standard deviation means the numbers are close to the mean, so the business is easier to plan for. A large one means they vary a lot.</p>
+    </div>
+    <div class="tbl-wrap"><table>
+      <tr><th scope="col" class="num-col">Sales</th><th scope="col" class="num-col">Sales − mean</th><th scope="col" class="num-col">Squared</th></tr>
+      <tr><td class="num-col">12</td><td class="num-col">−8</td><td class="num-col">64</td></tr>
+      <tr><td class="num-col">15</td><td class="num-col">−5</td><td class="num-col">25</td></tr>
+      <tr><td class="num-col">15</td><td class="num-col">−5</td><td class="num-col">25</td></tr>
+      <tr><td class="num-col">18</td><td class="num-col">−2</td><td class="num-col">4</td></tr>
+      <tr><td class="num-col">20</td><td class="num-col">0</td><td class="num-col">0</td></tr>
+      <tr><td class="num-col">22</td><td class="num-col">2</td><td class="num-col">4</td></tr>
+      <tr><td class="num-col">38</td><td class="num-col">18</td><td class="num-col">324</td></tr>
+      <tr class="total-row"><td colspan="2"><strong>Total</strong></td><td class="num-col"><strong>446</strong></td></tr>
+    </table></div>
+  </div>
+  <h3 class="sub-title">Bar charts, pie charts and infographics</h3>
+  <p class="para"><strong>Share</strong> = number sold ÷ total × 100. <strong>Angle in a pie chart</strong> = share × 360°. For City bikes: 200 ÷ 400 × 100 = 50%, and 50% × 360° = 180°.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th scope="col">Bike</th><th scope="col" class="num-col">Sold</th><th scope="col" class="num-col">Share</th><th scope="col" class="num-col">Angle</th></tr>
+    <tr><td><strong>City</strong></td><td class="num-col">200</td><td class="num-col">50%</td><td class="num-col">180°</td></tr>
+    <tr><td><strong>Mountain</strong></td><td class="num-col">100</td><td class="num-col">25%</td><td class="num-col">90°</td></tr>
+    <tr><td><strong>Kids</strong></td><td class="num-col">60</td><td class="num-col">15%</td><td class="num-col">54°</td></tr>
+    <tr><td><strong>E-bike</strong></td><td class="num-col">40</td><td class="num-col">10%</td><td class="num-col">36°</td></tr>
+    <tr class="total-row"><td><strong>Total</strong></td><td class="num-col">400</td><td class="num-col">100%</td><td class="num-col">360°</td></tr>
+  </table></div>
+  <div class="card-grid cols2">
+    <div class="diagram-wrap">
+  <div class="dg-scroll">
+<svg class="dg" style="--w:352" viewBox="0 0 352 270" role="img" aria-label="Bar chart of bikes sold: City 200, Mountain 100, Kids 60, E-bike 40." xmlns="http://www.w3.org/2000/svg">
+  <text x="0" y="14" class="d-b">Bikes sold</text>
+  <line x1="44" y1="175" x2="350" y2="175" class="l l-grid"/><text x="36" y="175" dy="0.35em" text-anchor="end" class="d-q">50</text>
+  <line x1="44" y1="130" x2="350" y2="130" class="l l-grid"/><text x="36" y="130" dy="0.35em" text-anchor="end" class="d-q">100</text>
+  <line x1="44" y1="85" x2="350" y2="85" class="l l-grid"/><text x="36" y="85" dy="0.35em" text-anchor="end" class="d-q">150</text>
+  <line x1="44" y1="40" x2="350" y2="40" class="l l-grid"/><text x="36" y="40" dy="0.35em" text-anchor="end" class="d-q">200</text>
+  <rect x="56" y="40" width="52" height="180" class="a-c"/><text x="82" y="220" dy="1.5em" text-anchor="middle">City</text>
+  <rect x="132" y="130" width="52" height="90" class="a-c"/><text x="158" y="220" dy="1.5em" text-anchor="middle">Mountain</text>
+  <rect x="208" y="166" width="52" height="54" class="a-c"/><text x="234" y="220" dy="1.5em" text-anchor="middle">Kids</text>
+  <rect x="284" y="184" width="52" height="36" class="a-c"/><text x="310" y="220" dy="1.5em" text-anchor="middle">E-bike</text>
+  <line x1="44" y1="30" x2="44" y2="220" class="l l-ax"/><line x1="44" y1="220" x2="350" y2="220" class="l l-ax"/><text x="36" y="220" dy="0.35em" text-anchor="end" class="d-q">0</text>
+  <text x="197" y="220" dy="3.1em" text-anchor="middle" class="d-b">Type of bike</text>
+</svg>
+  </div>
+</div>
+    <div class="diagram-wrap">
+  <div class="dg-scroll">
+<svg class="dg" style="--w:352" viewBox="0 0 352 250" role="img" aria-label="Pie chart of bikes sold: City 50%, Mountain 25%, Kids 15%, E-bike 10%." xmlns="http://www.w3.org/2000/svg">
+  <text x="0" y="14" class="d-b">Share of bikes sold</text>
+  <path d="M176 142L176.0 54.0A88 88 0 0 1 176.0 230.0Z" class="a-c slice"/>
+  <text x="274" y="142" dy="-0.15em" text-anchor="start" class="d-b">City</text><text x="274" y="142" dy="1.05em" text-anchor="start" class="d-q">50%</text>
+  <path d="M176 142L176.0 230.0A88 88 0 0 1 88.0 142.0Z" class="a-bar slice"/>
+  <text x="105" y="211" dy="-0.15em" text-anchor="end" class="d-b">Mountain</text><text x="105" y="211" dy="1.05em" text-anchor="end" class="d-q">25%</text>
+  <path d="M176 142L88.0 142.0A88 88 0 0 1 124.3 70.8Z" class="a2 slice"/>
+  <text x="80" y="128" dy="-0.15em" text-anchor="end" class="d-b">Kids</text><text x="80" y="128" dy="1.05em" text-anchor="end" class="d-q">15%</text>
+  <path d="M176 142L124.3 70.8A88 88 0 0 1 176.0 54.0Z" class="a slice"/>
+  <text x="140" y="46" dy="-0.15em" text-anchor="end" class="d-b">E-bike</text><text x="140" y="46" dy="1.05em" text-anchor="end" class="d-q">10%</text>
+</svg>
+  </div>
+</div>
+  </div>
+  <ul class="small-list">
+    <li><strong>Bar chart:</strong> compares categories. Use a scale that starts at zero, equal widths and gaps between the bars. Label both axes.</li>
+    <li><strong>Pie chart:</strong> shows shares of a whole. Start at the top, measure each angle with a protractor, and label each slice. The angles must add up to 360°.</li>
+    <li><strong>Infographic:</strong> mixes pictures, charts and a few words to give one message quickly. It is easy to read, but it can leave out detail or mislead.</li>
+  </ul>
 
   <h2 class="section-title" id="tl-cbm">Circular Business Models</h2>
   <p class="para">A <strong>linear</strong> model is take, make, use and throw away. A <strong>circular</strong> model keeps materials in use for as long as possible: reduce, reuse, repair and recycle. The guide names five types.</p>
@@ -240,6 +332,23 @@
 </div>
   <p class="para muted"><strong>Benefits:</strong> easy to read, shows deadlines and overlaps, helps track progress. <strong>Limits:</strong> gets messy for large projects, and must be redrawn when timings change.</p>
 
+  <h3 class="sub-title">How to draw a Gantt chart</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th scope="col">Task</th><th scope="col">Length in days</th><th scope="col">Can start after</th><th scope="col">So the bar runs from</th></tr>
+    <tr><td><strong>A</strong></td><td>3</td><td>The start</td><td>Day 0 to 3</td></tr>
+    <tr><td><strong>B</strong></td><td>4</td><td>The start</td><td>Day 0 to 4</td></tr>
+    <tr><td><strong>C</strong></td><td>2</td><td>A</td><td>Day 3 to 5</td></tr>
+    <tr><td><strong>D</strong></td><td>4</td><td>A</td><td>Day 3 to 7</td></tr>
+    <tr><td><strong>E</strong></td><td>3</td><td>B and C</td><td>Day 5 to 8</td></tr>
+    <tr><td><strong>F</strong></td><td>2</td><td>D and E</td><td>Day 8 to 10</td></tr>
+  </table></div>
+  <ol class="steps">
+    <li>Write the tasks down the side, and the days or weeks along the top or bottom.</li>
+    <li>Start each bar when the tasks before it have <strong>all</strong> finished. E waits for C, which ends on day 5, not B, which ends on day 4.</li>
+    <li>Make each bar as long as the task takes.</li>
+    <li>Tasks in the same column happen at the same time. The end of the last bar is the length of the project: <strong>10 days</strong>.</li>
+  </ol>
+
   <h2 class="section-title" id="tl-porter">Porter's Generic Strategies <span class="hl-badge">HL</span></h2>
   <div class="tbl-wrap"><table>
     <tr><th scope="col"></th><th scope="col">Compete on low cost</th><th scope="col">Compete on being different</th></tr>
@@ -279,7 +388,81 @@
   </div>
 
   <h2 class="section-title" id="nt-contrib">Contribution: Make or Buy <span class="hl-badge">HL</span></h2>
-  <p class="para">Contribution is the money left from sales after paying variable costs. It goes towards fixed costs, and then becomes profit. Use it to decide whether to <strong>make or buy</strong>, or to drop a product, and to compare <strong>contribution costing</strong> with <strong>absorption costing</strong>.</p>
+  <p class="para">Contribution is the money left from sales after paying variable costs. It goes towards fixed costs, and then becomes profit. The guide lists three uses: <strong>make or buy</strong>, <strong>contribution costing</strong> and <strong>absorption costing</strong>.</p>
+  <h3 class="sub-title">Make or buy: cost to buy (CTB) and cost to make (CTM)</h3>
+  <div class="card-grid cols2">
+    <div class="card">
+      <div class="formula-block">
+        <div class="eq"><span>CTB</span><span class="equals">=</span><span>P × Q</span><span class="label">P = supplier's price per unit</span></div>
+      </div>
+      <div class="formula-block">
+        <div class="eq"><span>CTM</span><span class="equals">=</span><span>TFC + (AVC × Q)</span></div>
+      </div>
+      <p class="para"><strong>Worked example:</strong> a firm needs 5,000 components. A supplier charges $8 each: <strong>CTB</strong> = 8 × 5,000 = <strong>$40,000</strong>. Making them in-house costs fixed costs of $15,000 plus $4 per unit: <strong>CTM</strong> = 15,000 + (4 × 5,000) = <strong>$35,000</strong>. Making saves $5,000.</p>
+      <p class="para"><strong>Break-even quantity:</strong> 8Q = 15,000 + 4Q, so Q = <strong>3,750</strong>. Below 3,750 units buying is cheaper (no fixed costs); above it making is cheaper.</p>
+    </div>
+    <div class="diagram-wrap" data-dg="makebuy">
+  <div class="dg-scroll">
+<svg class="dg" style="--w:400" viewBox="0 0 400 290" role="img" aria-label="Cost to buy and cost to make. Buying costs $8 a unit from zero. Making starts at $15,000 and adds $4 a unit. The lines cross at 3,750 units. Below that, buying is cheaper. Above it, making is cheaper." xmlns="http://www.w3.org/2000/svg">
+  <line x1="42" y1="202" x2="376" y2="202" class="l l-grid"/>
+  <line x1="42" y1="162" x2="376" y2="162" class="l l-grid"/>
+  <line x1="42" y1="122" x2="376" y2="122" class="l l-grid"/>
+  <line x1="42" y1="82" x2="376" y2="82" class="l l-grid"/>
+  <line x1="42" y1="42" x2="376" y2="42" class="l l-grid"/>
+  <line x1="42" y1="34" x2="42" y2="242" class="l l-ax"/>
+  <line x1="42" y1="242" x2="376" y2="242" class="l l-ax"/>
+  <text x="32" y="242" dy="0.35em" text-anchor="end" class="d-q">0</text>
+  <text x="32" y="202" dy="0.35em" text-anchor="end" class="d-q">10k</text>
+  <text x="32" y="162" dy="0.35em" text-anchor="end" class="d-q">20k</text>
+  <text x="32" y="122" dy="0.35em" text-anchor="end" class="d-q">30k</text>
+  <text x="32" y="82" dy="0.35em" text-anchor="end" class="d-q">40k</text>
+  <text x="32" y="42" dy="0.35em" text-anchor="end" class="d-q">50k</text>
+  <text x="42" y="242" dy="1.5em" text-anchor="middle" class="d-q">0</text>
+  <text x="97.7" y="242" dy="1.5em" text-anchor="middle" class="d-q">1000</text>
+  <text x="153.3" y="242" dy="1.5em" text-anchor="middle" class="d-q">2000</text>
+  <text x="209" y="242" dy="1.5em" text-anchor="middle" class="d-q">3000</text>
+  <text x="264.7" y="242" dy="1.5em" text-anchor="middle" class="d-q">4000</text>
+  <text x="320.3" y="242" dy="1.5em" text-anchor="middle" class="d-q">5000</text>
+  <text x="376" y="242" dy="1.5em" text-anchor="middle" class="d-q">6000</text>
+  <text x="209" y="242" dy="3.05em" text-anchor="middle" class="d-b">Quantity of components</text>
+  <text x="0" y="14" class="d-b">Cost ($)</text>
+  <line x1="42" y1="242" x2="376" y2="50" class="l l-k"/>
+  <line x1="42" y1="182" x2="376" y2="86" class="l l-c"/>
+  <line x1="250.8" y1="122" x2="250.8" y2="242" class="l l-dash"/>
+  <circle cx="250.8" cy="122" r="6" class="p"/>
+  <text x="260.8" y="142" dy="0.35em" class="d-h d-halo">3,750 units</text>
+  <text x="241.8" y="228" dy="0.35em" text-anchor="end">← Buy is cheaper</text>
+  <text x="259.8" y="228" dy="0.35em" class="d-c d-b">Make is cheaper →</text>
+  <text x="330" y="62" dy="0.35em" text-anchor="end" class="d-b">CTB = $8 × Q</text>
+  <text x="50" y="102" dy="0.35em" class="d-c d-b">CTM = $15,000 + $4 × Q</text>
+</svg>
+  </div>
+</div>
+  </div>
+  <div class="ad-grid">
+    <div class="ad-box adv"><h5>Qualitative reasons to MAKE</h5><ul>
+      <li>Full control over quality and delivery times</li>
+      <li>Protects secret designs, recipes and IP</li>
+      <li>Uses spare capacity (fixed costs are already paid)</li>
+      <li>Not dependent on a supplier who may raise prices or fail</li>
+      <li>The activity is a core competency or a source of competitive advantage</li>
+    </ul></div>
+    <div class="ad-box adv"><h5>Qualitative reasons to BUY</h5><ul>
+      <li>Supplier has specialist expertise and economies of scale</li>
+      <li>No capital investment or extra staff needed</li>
+      <li>Flexibility to change volumes or suppliers</li>
+      <li>Management can focus on core activities</li>
+      <li>Quicker to start: no set-up time</li>
+    </ul></div>
+  </div>
+  <p class="para muted">The make-or-buy decision links to <a class="more-link" href="#u5-54">outsourcing and insourcing</a> (5.4). A quantitative CTB/CTM answer should always be weighed against these qualitative factors.</p>
+  <h3 class="sub-title">Contribution costing and absorption costing</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th scope="col"></th><th scope="col">Contribution costing</th><th scope="col">Absorption costing</th></tr>
+    <tr><td><strong>What it counts</strong></td><td>Only the variable costs of each product. Fixed costs are taken off once, for the whole business</td><td>Variable costs, plus a share of the fixed costs for every product</td></tr>
+    <tr><td><strong>Good for</strong></td><td>Deciding whether to keep, drop or promote a product, or accept a special order</td><td>Setting prices that cover all costs, and seeing the full cost of a product</td></tr>
+    <tr><td><strong>Watch out for</strong></td><td>If every price only just covers variable costs, nobody pays the fixed costs</td><td>The way fixed costs are shared is a choice, so a good product can look bad</td></tr>
+  </table></div>
   <p class="para">Three products share <strong>$50,000</strong> of fixed costs. Absorption costing spreads the fixed costs by share of revenue; contribution costing does not.</p>
   <div class="tbl-wrap"><table>
     <tr><th scope="col">$000</th><th scope="col" class="num-col">Product X</th><th scope="col" class="num-col">Product Y</th><th scope="col" class="num-col">Product Z</th><th scope="col" class="num-col">Total</th></tr>
@@ -289,7 +472,7 @@
     <tr><td>Fixed costs absorbed (by revenue: 40% / 40% / 20%)</td><td class="num-col">(20)</td><td class="num-col">(20)</td><td class="num-col">(10)</td><td class="num-col">(50)</td></tr>
     <tr class="total-row"><td><strong>Profit under absorption costing</strong></td><td class="num-col">20</td><td class="num-col neg bad">(5)</td><td class="num-col">10</td><td class="num-col">25</td></tr>
   </table></div>
-  <div class="exam-tip"><div class="tip-label">The classic Paper 2 trap</div>Y looks loss-making under absorption costing, but it makes a <strong>positive contribution of $15k</strong>. If Y is dropped, the $50k fixed costs stay, so profit falls from $25k to 75 − 15 − 50 = <strong>$10k</strong>. Keep any product with a positive contribution unless the resources can earn more elsewhere. Make or buy uses the same logic (CTB vs CTM, see 5.6).</div>
+  <div class="exam-tip"><div class="tip-label">The classic Paper 2 trap</div>Y looks loss-making under absorption costing, but it makes a <strong>positive contribution of $15k</strong>. If Y is dropped, the $50k fixed costs stay, so profit falls from $25k to 75 − 15 − 50 = <strong>$10k</strong>. Keep any product with a positive contribution unless the resources can earn more elsewhere.</div>
 
   <h2 class="section-title" id="nt-cpa">Critical Path Analysis <span class="hl-badge">HL</span></h2>
   <p class="para">Critical path analysis finds the shortest time a project can take, and which activities must not be late. You may be asked to <strong>complete or analyse</strong> a network, but not to draw one from nothing.</p>

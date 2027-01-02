@@ -31,6 +31,7 @@
 .st-deck.u1{--u:var(--u1);--u-soft:var(--u1-soft)} .st-deck.u2{--u:var(--u2);--u-soft:var(--u2-soft)} .st-deck.u3{--u:var(--u3);--u-soft:var(--u3-soft)}
 .st-deck.u4{--u:var(--u4);--u-soft:var(--u4-soft)} .st-deck.u5{--u:var(--u5);--u-soft:var(--u5-soft)}
 .st-deck::before{content:"";position:absolute;top:12px;bottom:12px;left:-1px;border-left:1px solid var(--line)}
+.st-deck:nth-of-type(7){grid-column:1/-1;border-top:1px solid var(--line)} .st-deck:nth-of-type(7)::before{content:none}   /* the whole set gets a row of its own */
 .st-deck input{width:17px;height:17px;margin-top:4px;accent-color:var(--u);cursor:pointer}
 .st-deck-name{font-weight:700;line-height:25px;color:var(--u)}
 .st-deck-sub,.st-deck-n{grid-column:2;font-size:var(--fs-small);line-height:1.4}

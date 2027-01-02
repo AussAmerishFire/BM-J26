@@ -141,52 +141,79 @@
 
   /* Which notes explain which term. Headings on the definitions page give only the unit */
   const NOTES = {
-    'u1-11':'business entrepreneur',
-    'u1-12':'limited-liability unlimited-liability cooperative non-governmental-organisation-ngo private-sector public-sector social-enterprise',
-    'u1-13':'csr vision-statement mission-statement strategic-objective tactical-objective',
-    'u1-14':'stakeholder',
-    'u1-15':'merger joint-venture strategic-alliance franchising acquisition takeover horizontal-integration vertical-integration',
+    'u1-11':'business entrepreneur adding-value primary-sector secondary-sector tertiary-sector quaternary-sector',
+    'u1-12':'limited-liability unlimited-liability cooperative non-governmental-organisation-ngo private-sector public-sector social-enterprise sole-trader partnership privately-held-company publicly-held-company',
+    'u1-13':'csr vision-statement mission-statement strategic-objective tactical-objective ethical-objective shareholder-value',
+    'u1-14':'stakeholder internal-stakeholder external-stakeholder',
+    'u1-15':'merger joint-venture strategic-alliance franchising acquisition takeover horizontal-integration vertical-integration internal-growth external-growth',
     'u1-15b':'economies-of-scale diseconomies-of-scale',
     'u1-16':'multinational-corporation-mnc',
-    'u2-21':'human-resource-planning gig-economy redundancy dismissal',
-    'u2-22':'delegation chain-of-command centralisation decentralisation bureaucracy span-of-control delayering',
-    'u2-23':'leadership', 'u2-24':'motivation',
-    'unit2-5':'job-enrichment job-enlargement empowerment', 'unit2-6':'labour-turnover appraisal',
+    'u2-21':'human-resource-planning gig-economy redundancy dismissal human-resource-management demographic-change labour-mobility flexi-time resistance-to-change',
+    'u2-22':'delegation chain-of-command centralisation decentralisation bureaucracy span-of-control delayering organisation-chart levels-of-hierarchy tall-structure flat-structure matrix-structure project-based-organisation shamrock-organisation',
+    'u2-23':'leadership management autocratic-leadership paternalistic-leadership democratic-leadership laissez-faire-leadership situational-leadership scientific-management intuitive-management',
+    'u2-24':'motivation hygiene-factors motivators self-actualisation scientific-management-taylor hierarchy-of-needs-maslow two-factor-theory-herzberg acquired-needs-theory-mcclelland self-determination-theory-deci-and-ryan equity-theory expectancy-theory',
+    'unit2-5':'job-enrichment job-enlargement empowerment salary time-rate piece-rate commission performance-related-pay-prp profit-related-pay employee-share-ownership-scheme fringe-payments job-rotation teamwork purpose',
+    'unit2-6':'labour-turnover appraisal formative-appraisal summative-appraisal 360-degree-feedback self-appraisal',
+    'unit2-7':'internal-recruitment external-recruitment induction-training on-the-job-training off-the-job-training',
     'u2-25':'organisational-culture culture-clash',
-    'u2-26':'formal-communication barrier-to-communication',
+    'u2-26':'formal-communication barrier-to-communication informal-communication',
     'u2-27':'collective-bargaining work-to-rule strike lockout conciliation arbitration no-strike-agreement single-union-agreement industrial-democracy',
     'u3-31':'capital-expenditure revenue-expenditure',
-    'u3-32':'loan-capital share-capital business-angel',
-    'u3-33':'direct-cost indirect-cost-overhead revenue-stream',
-    'u3-34':'intangible-asset gross-profit net-profit depreciation',
-    'u3-35':'liquidity', 'u3-36':'stock-turnover debtor-days creditor-days gearing-ratio insolvency bankruptcy', 'u3-37':'working-capital', 'u3-38':'payback-period investment-appraisal', 'unit3-8':'budget variance cost-centre profit-centre',
-    'u4-41':'marketing market-share market-orientation product-orientation',
-    'u4-42':'usp market-segmentation target-market positioning niche-market mass-market',
-    'u4-43':'sales-forecasting trend seasonal-variation cyclical-variation random-variation moving-average extrapolation',
-    'u4-44':'primary-research secondary-research qualitative-research sample',
-    'u4-45':'marketing-mix brand-loyalty brand-awareness', 'unit4-6':'product-life-cycle product-portfolio extension-strategy',
-    'unit4-7':'penetration-pricing price-skimming loss-leader price-elasticity-of-demand', 'u4-46':'international-marketing global-localisation',
+    'u3-32':'loan-capital share-capital business-angel personal-funds retained-profit sale-of-assets overdraft trade-credit crowdfunding leasing microfinance-provider',
+    'u3-33':'direct-cost indirect-cost-overhead revenue-stream total-revenue profit',
+    'u3-34':'intangible-asset gross-profit net-profit depreciation statement-of-profit-or-loss statement-of-financial-position non-current-asset current-asset current-liability non-current-liability net-assets retained-earnings debtors trade-creditors cost-of-sales goodwill residual-value straight-line-method units-of-production-method',
+    'u3-35':'liquidity gross-profit-margin profit-margin return-on-capital-employed-roce capital-employed current-ratio acid-test-ratio',
+    'u3-36':'stock-turnover debtor-days creditor-days gearing-ratio insolvency bankruptcy',
+    'u3-37':'working-capital cash-flow cash-flow-forecast net-cash-flow liquidity-position',
+    'u3-38':'payback-period investment-appraisal average-rate-of-return-arr net-present-value-npv discount-factor',
+    'unit3-8':'budget variance cost-centre profit-centre',
+    'u4-41':'marketing market-share market-orientation product-orientation market-growth market-leader',
+    'u4-42':'usp market-segmentation target-market positioning niche-market mass-market marketing-planning position-map differentiation',
+    'u4-43':'sales-forecasting trend seasonal-variation cyclical-variation random-variation moving-average',
+    'u4-44':'primary-research secondary-research qualitative-research sample market-research quantitative-research focus-group quota-sampling random-sampling convenience-sampling survey interview observation',
+    'u4-45':'marketing-mix brand-loyalty brand-awareness brand-development brand-value',
+    'unit4-6':'product-life-cycle product-portfolio extension-strategy',
+    'unit4-7':'penetration-pricing price-skimming loss-leader price-elasticity-of-demand cost-plus-pricing premium-pricing predatory-pricing dynamic-pricing competitive-pricing contribution-pricing',
+    'unit4-8':'above-the-line-promotion below-the-line-promotion through-the-line-promotion social-media-marketing',
+    'unit4-9':'distribution-channel',
+    'unit4-10':'people processes physical-evidence',
+    'u4-46':'international-marketing global-localisation',
     'u5-51':'operations-management',
     'u5-52':'job-production batch-production mass-flow-production mass-customisation',
     'u5-53':'lean-production kaizen just-in-time-jit cradle-to-cradle quality-control quality-assurance quality-circle benchmarking total-quality-management-tqm',
     'u5-54':'outsourcing-subcontracting offshoring insourcing reshoring',
-    'u5-55':'break-even-point contribution margin-of-safety fixed-costs variable-costs target-price',
-    'u5-56':'capacity-utilisation just-in-case-jic supply-chain buffer-stock lead-time reorder-level reorder-quantity defect-rate labour-productivity capital-productivity operating-leverage cost-to-buy-cost-to-make',
+    'u5-55':'break-even-point contribution margin-of-safety fixed-costs variable-costs target-price total-contribution break-even-chart target-profit target-profit-output',
+    'u5-56':'capacity-utilisation just-in-case-jic supply-chain buffer-stock lead-time reorder-level reorder-quantity defect-rate labour-productivity capital-productivity operating-leverage',
     'u5-57':'crisis-management contingency-planning',
     'u5-58':'research-and-development-r-and-d incremental-innovation disruptive-innovation patent copyright trademark',
-    'u5-59':'management-information-system-mis data-analytics big-data data-mining cybercrime cloud-computing internet-of-things artificial-intelligence-ai digital-taylorism'
+    'u5-59':'management-information-system-mis data-analytics big-data data-mining cybercrime cloud-computing internet-of-things artificial-intelligence-ai digital-taylorism',
+    'tl-swot':'swot-analysis',
+    'tl-ansoff':'ansoff-matrix',
+    'tl-steeple':'steeple-analysis',
+    'tl-bcg':'bcg-matrix',
+    'tl-plan':'business-plan',
+    'tl-tree':'decision-tree expected-value',
+    'nt-stats':'mean median mode quartiles standard-deviation',
+    'tl-cbm':'circular-business-model',
+    'tl-gantt':'gantt-chart',
+    'tl-porter':'porter-s-generic-strategies',
+    'tl-hofstede':'hofstede-s-cultural-dimensions',
+    'nt-ffa':'force-field-analysis',
+    'nt-contrib':'contribution-costing absorption-costing cost-to-buy-cost-to-make',
+    'nt-cpa':'critical-path-analysis critical-path total-float free-float',
+    'nt-reg':'simple-linear-regression scatter-diagram line-of-best-fit correlation extrapolation'
   };
   const notesFor = {};
   Object.keys(NOTES).forEach(id => NOTES[id].split(' ').forEach(term => { notesFor[term] = id; }));
 
   function readDefinitions(){
-    let u = 0;
+    let u = 0, group = '';
     $$('#page-defs .section-title, #page-defs .def-card').forEach(el => {
-      if (el.matches('.section-title')){ const m = el.textContent.match(/Unit\s+([1-5])/); u = m ? +m[1] : 0; return; }
+      if (el.matches('.section-title')){ const m = el.textContent.match(/Unit\s+([1-5])/); u = m ? +m[1] : 0; group = u ? 'Unit ' + u : /toolkit/i.test(el.textContent) ? 'Toolkit' : ''; return; }
       const term = $('.term', el), defn = $('.defn', el);
-      if (!term || !defn || !u) return;
+      if (!term || !defn || !group) return;
       const title = cleanText(term), notes = document.getElementById(notesFor[slug(title)] || '');
-      addItem('d:', slug(title), { kind:'Definition', title, where:'Unit ' + u, u, el, notes, off:!!notes && BM.isOff(notes),
+      addItem('d:', slug(title), { kind:'Definition', title, where:group, u, el, notes, off:!!notes && BM.isOff(notes),
         back:() => make('p', 'st-answer', defn.textContent.trim()) });
     });
   }
@@ -347,7 +374,7 @@
       const stack = make('div', 'st-stack', make('div', 'st-card' + (turned ? ' is-turned' : ''), ...face));
       stack.dataset.under = Math.min(2, left - 1);
       const box = make('div', 'st-round' + (item.u ? ' u' + item.u : ''),
-        make('div', 'st-bar', make('h2', 'st-where', item.u ? info['unit' + item.u].name : item.given ? 'Given in the exam' : 'Memorise this'), count, stop),
+        make('div', 'st-bar', make('h2', 'st-where', item.u ? info['unit' + item.u].name : item.kind === 'Definition' ? 'Business management toolkit' : item.given ? 'Given in the exam' : 'Memorise this'), count, stop),
         stack, make('div', 'st-actions', ...actions));
       mount.replaceChildren(box);
     }
@@ -454,7 +481,7 @@
     if (!mount || !defs.length) return;
     const deck = (k, name, sub, u, mine) => ({ key:k, name, sub, u, ids:mine.filter(i => !i.off).map(i => i.id), more:mine.filter(i => i.off).map(i => i.id) });
     const decks = [1, 2, 3, 4, 5].map(u => deck(String(u), 'Unit ' + u, info['unit' + u].name.split(': ')[1], u, defs.filter(i => i.u === u)));
-    decks.push(deck('all', 'All units', 'One unit after another', 0, defs));
+    decks.push(deck('kit', 'Toolkit', 'The 15 tools', 0, defs.filter(i => !i.u)), deck('all', 'Everything', 'All units and the toolkit', 0, defs));
     startCards = cardTool(mount, { page:'defs', title:'Test yourself', groupName:'Choose a unit', decks, extra:true,
       lead:'You see the term. Say or write what it means, then check.', cardWord:'term', answerWord:'definition', onPage:'Definition on this page', another:'Choose another unit' });
   }

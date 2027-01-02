@@ -353,7 +353,7 @@
   <p class="para muted"><strong>Total contribution versus contribution per unit:</strong> each unit sold contributes $4 towards fixed costs. Once <em>total</em> contribution ($4 × units) exceeds the $20,000 fixed costs, every extra unit adds $4 of profit. Always round a break-even quantity <strong>up</strong> to the next whole unit.</p>
 
   <!-- BREAK-EVEN CHART - geometrically correct -->
-  <h3 class="sub-title">Break-Even Chart (BEP correctly at 5,000 units / $50,000)</h3>
+  <h3 class="sub-title">Break-Even Chart</h3>
   <div class="diagram-wrap" data-dg="breakeven">
   <div class="dg-scroll">
 <svg class="dg" style="--w:430" viewBox="0 0 430 286" role="img" aria-label="Break-even chart. Fixed costs are flat at $20,000. Total cost starts at $20,000 and revenue starts at zero. They cross at 5,000 units and $50,000, the break-even point. Before it there is a loss and after it there is a profit." xmlns="http://www.w3.org/2000/svg">
@@ -395,6 +395,16 @@
   <p class="para muted">The break-even point is where the <strong class="dg-rev">Revenue</strong> line crosses the <strong>Total Cost</strong> line, at exactly 5,000 units and $50,000. Left of this = loss; right of this = profit. The vertical gap between revenue and total cost beyond BEP = profit at that output.</p>
 
   <!-- Effect of changes -->
+  <h3 class="sub-title">How to draw a break-even chart</h3>
+  <ol class="steps">
+    <li><strong>Axes.</strong> Output in units along the bottom, costs and revenue in $ up the side. Go a little past the highest output you need: here 8,000 units and $80,000.</li>
+    <li><strong>Fixed costs.</strong> A flat line at $20,000.</li>
+    <li><strong>Total costs.</strong> Start where fixed costs meet the side axis ($20,000). Work out one more point: at 8,000 units, 20,000 + (8,000 × 6) = $68,000. Join them with a ruler.</li>
+    <li><strong>Total revenue.</strong> Start at zero. At 8,000 units it is 8,000 × 10 = $80,000. Join them.</li>
+    <li><strong>Break-even point.</strong> Mark where total revenue crosses total costs, and draw a dotted line down to 5,000 units.</li>
+    <li><strong>Margin of safety.</strong> Mark the gap along the bottom between 5,000 units and actual output (7,000).</li>
+    <li><strong>Label everything:</strong> the title, both axes, every line, the loss area, the profit area and the break-even point.</li>
+  </ol>
   <h3 class="sub-title">Effects of Changes on Break-Even, Profit and Margin of Safety (actual sales stay at 7,000 units)</h3>
   <div class="tbl-wrap"><table>
     <tr><th scope="col">Change</th><th scope="col" class="num-col">Contribution / unit</th><th scope="col" class="num-col">BEP (units)</th><th scope="col" class="num-col">Margin of safety</th><th scope="col" class="num-col">Profit</th><th scope="col">Why / on the chart</th></tr>
@@ -569,7 +579,7 @@
   <h3 class="sub-title">Measuring efficiency: capacity, defects and productivity</h3>
   <p class="para muted">Worked example: a furniture maker can produce up to 10,000 chairs a month. This month it made 8,000 chairs, 240 of them defective, using 40 workers × 160 hours (6,400 labour hours) and 10 machines × 200 hours (2,000 machine hours).</p>
   <div class="card-grid cols2">
-    <div class="formula-block booklet"><span class="booklet-tag">★ Data Booklet</span>
+    <div class="formula-block booklet"><span class="booklet-tag">★ Given in the exam</span>
       <div class="eq"><span>Capacity utilisation rate</span><span class="equals">=</span>
         <span class="frac"><span class="num">actual output</span><span class="den">productive capacity</span></span><span>× 100</span></div>
       <div class="formula-note">8,000 ÷ 10,000 × 100 = <strong>80%</strong>. High utilisation spreads fixed costs over more units: with $40,000 fixed costs, that is $5 per chair at 8,000 but $4 at 10,000. Near 100%, though, there is no slack for maintenance or extra orders, and staff come under strain.</div>
@@ -589,7 +599,7 @@
         <span class="frac"><span class="num">total output</span><span class="den">total capital hours (machine hours)</span></span></div>
       <div class="formula-note">8,000 ÷ 2,000 = <strong>4 chairs per machine hour</strong>. Improve it with maintenance, upgraded technology and less downtime.</div>
     </div>
-    <div class="formula-block booklet"><span class="booklet-tag">★ Data Booklet</span>
+    <div class="formula-block booklet"><span class="booklet-tag">★ Given in the exam</span>
       <div class="eq"><span>Productivity rate</span><span class="equals">=</span>
         <span class="frac"><span class="num">total output</span><span class="den">total input</span></span><span>× 100</span></div>
       <div class="formula-note">Inputs and outputs measured in the same units, often value. Output worth $400,000 from inputs costing $320,000: 400,000 ÷ 320,000 × 100 = <strong>125%</strong>.</div>
@@ -603,72 +613,7 @@
   <div class="exam-tip"><div class="tip-label">Interpreting operating leverage</div>Operating leverage shows how sensitive profit is to a change in sales. It is <strong>high</strong> when fixed costs are large compared with variable costs (airlines, car makers, software firms). Profits then grow fast in booms but collapse in downturns, so the firm is riskier. It is <strong>low</strong> when most costs are variable. Operating leverage is very high just above break-even and falls as output grows.</div>
 
   <h3 class="sub-title">Cost to buy (CTB) versus cost to make (CTM)</h3>
-  <div class="card-grid cols2">
-    <div class="card">
-      <div class="formula-block">
-        <div class="eq"><span>CTB</span><span class="equals">=</span><span>P × Q</span><span class="label">P = supplier's price per unit</span></div>
-      </div>
-      <div class="formula-block">
-        <div class="eq"><span>CTM</span><span class="equals">=</span><span>TFC + (AVC × Q)</span></div>
-      </div>
-      <p class="para"><strong>Worked example:</strong> a firm needs 5,000 components. A supplier charges $8 each: <strong>CTB</strong> = 8 × 5,000 = <strong>$40,000</strong>. Making them in-house costs fixed costs of $15,000 plus $4 per unit: <strong>CTM</strong> = 15,000 + (4 × 5,000) = <strong>$35,000</strong>. Making saves $5,000.</p>
-      <p class="para"><strong>Break-even quantity:</strong> 8Q = 15,000 + 4Q, so Q = <strong>3,750</strong>. Below 3,750 units buying is cheaper (no fixed costs); above it making is cheaper.</p>
-    </div>
-    <div class="diagram-wrap" data-dg="makebuy">
-  <div class="dg-scroll">
-<svg class="dg" style="--w:400" viewBox="0 0 400 290" role="img" aria-label="Cost to buy and cost to make. Buying costs $8 a unit from zero. Making starts at $15,000 and adds $4 a unit. The lines cross at 3,750 units. Below that, buying is cheaper. Above it, making is cheaper." xmlns="http://www.w3.org/2000/svg">
-  <line x1="42" y1="202" x2="376" y2="202" class="l l-grid"/>
-  <line x1="42" y1="162" x2="376" y2="162" class="l l-grid"/>
-  <line x1="42" y1="122" x2="376" y2="122" class="l l-grid"/>
-  <line x1="42" y1="82" x2="376" y2="82" class="l l-grid"/>
-  <line x1="42" y1="42" x2="376" y2="42" class="l l-grid"/>
-  <line x1="42" y1="34" x2="42" y2="242" class="l l-ax"/>
-  <line x1="42" y1="242" x2="376" y2="242" class="l l-ax"/>
-  <text x="32" y="242" dy="0.35em" text-anchor="end" class="d-q">0</text>
-  <text x="32" y="202" dy="0.35em" text-anchor="end" class="d-q">10k</text>
-  <text x="32" y="162" dy="0.35em" text-anchor="end" class="d-q">20k</text>
-  <text x="32" y="122" dy="0.35em" text-anchor="end" class="d-q">30k</text>
-  <text x="32" y="82" dy="0.35em" text-anchor="end" class="d-q">40k</text>
-  <text x="32" y="42" dy="0.35em" text-anchor="end" class="d-q">50k</text>
-  <text x="42" y="242" dy="1.5em" text-anchor="middle" class="d-q">0</text>
-  <text x="97.7" y="242" dy="1.5em" text-anchor="middle" class="d-q">1000</text>
-  <text x="153.3" y="242" dy="1.5em" text-anchor="middle" class="d-q">2000</text>
-  <text x="209" y="242" dy="1.5em" text-anchor="middle" class="d-q">3000</text>
-  <text x="264.7" y="242" dy="1.5em" text-anchor="middle" class="d-q">4000</text>
-  <text x="320.3" y="242" dy="1.5em" text-anchor="middle" class="d-q">5000</text>
-  <text x="376" y="242" dy="1.5em" text-anchor="middle" class="d-q">6000</text>
-  <text x="209" y="242" dy="3.05em" text-anchor="middle" class="d-b">Quantity of components</text>
-  <text x="0" y="14" class="d-b">Cost ($)</text>
-  <line x1="42" y1="242" x2="376" y2="50" class="l l-k"/>
-  <line x1="42" y1="182" x2="376" y2="86" class="l l-c"/>
-  <line x1="250.8" y1="122" x2="250.8" y2="242" class="l l-dash"/>
-  <circle cx="250.8" cy="122" r="6" class="p"/>
-  <text x="260.8" y="142" dy="0.35em" class="d-h d-halo">3,750 units</text>
-  <text x="241.8" y="228" dy="0.35em" text-anchor="end">← Buy is cheaper</text>
-  <text x="259.8" y="228" dy="0.35em" class="d-c d-b">Make is cheaper →</text>
-  <text x="330" y="62" dy="0.35em" text-anchor="end" class="d-b">CTB = $8 × Q</text>
-  <text x="50" y="102" dy="0.35em" class="d-c d-b">CTM = $15,000 + $4 × Q</text>
-</svg>
-  </div>
-</div>
-  </div>
-  <div class="ad-grid">
-    <div class="ad-box adv"><h5>Qualitative reasons to MAKE</h5><ul>
-      <li>Full control over quality and delivery times</li>
-      <li>Protects secret designs, recipes and IP</li>
-      <li>Uses spare capacity (fixed costs are already paid)</li>
-      <li>Not dependent on a supplier who may raise prices or fail</li>
-      <li>The activity is a core competency or a source of competitive advantage</li>
-    </ul></div>
-    <div class="ad-box adv"><h5>Qualitative reasons to BUY</h5><ul>
-      <li>Supplier has specialist expertise and economies of scale</li>
-      <li>No capital investment or extra staff needed</li>
-      <li>Flexibility to change volumes or suppliers</li>
-      <li>Management can focus on core activities</li>
-      <li>Quicker to start: no set-up time</li>
-    </ul></div>
-  </div>
-  <p class="para muted">The make-or-buy decision links directly to outsourcing and insourcing (5.4). A quantitative CTB/CTM answer should always be weighed against these qualitative factors.</p>
+  <p class="para">This is also part of the HL toolkit, which <strong>is</strong> on your list. The full notes and worked example are in <a class="more-link" href="#nt-contrib">Contribution: make or buy</a>.</p>
 
   <!-- 5.7 CRISIS MANAGEMENT & CONTINGENCY PLANNING (HL) -->
   <h2 class="section-title" id="u5-57" data-off>5.7 Crisis Management &amp; Contingency Planning <span class="hl-badge">HL</span></h2>
