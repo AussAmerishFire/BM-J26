@@ -145,6 +145,16 @@ td.indent{padding-left:30px}
 .statement tr:last-child > td.num-col{position:relative}
 .statement tr:last-child > td.num-col::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:7px;border-top:3px solid var(--u);border-bottom:1px solid var(--u)}
 
+/* two number columns, as in the IB guide: single items inside, subtotals and totals outside */
+.statement.two td.num-col,.statement.two th.num-col{padding-left:12px;min-width:9.5ch;vertical-align:bottom}
+@media(max-width:360px){.statement.two td.num-col,.statement.two th.num-col{padding-left:4px;min-width:8ch}.statement.two td.indent{padding-left:10px}}
+.statement.two .cur th{background:none;border:0;padding-top:10px;padding-bottom:0;padding-right:1ch;text-align:right;font-size:var(--fs-small);color:var(--muted)}
+.statement.two .group-row > td{padding-top:16px;font-weight:700;color:var(--ink)}
+.statement.two .items-end > td.num-col,.statement.two .sub > td.num-col:last-child,.statement.two .tot > td.num-col:last-child{border-bottom:1px solid var(--rule)}
+.statement.two .tot > td,.statement.two .fin > td{font-weight:700;color:var(--ink)}
+.statement.two .tot > td,.statement.two .sub > td{padding-top:9px}
+.statement.two tr:last-child > td.num-col:not(:last-child)::after{content:none}
+
 /* ── 8. FORMULAS ─────────────────────────────── */
 .formula-block{background:var(--tint);border-radius:var(--radius);padding:18px 22px;margin:var(--s4) 0;color:var(--ink2);min-width:0}
 .formula-block.booklet{background:var(--gold-soft)}
