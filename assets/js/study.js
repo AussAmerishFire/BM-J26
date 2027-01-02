@@ -139,38 +139,42 @@
     return id;
   }
 
-  /* Which notes explain which term. Headings on the definitions page give only the unit.
-     Insolvency and bankruptcy have no notes of their own, so they link to the definition. */
+  /* Which notes explain which term. Headings on the definitions page give only the unit */
   const NOTES = {
     'u1-11':'business entrepreneur',
-    'u1-12':'limited-liability unlimited-liability cooperative non-governmental-organisation-ngo',
+    'u1-12':'limited-liability unlimited-liability cooperative non-governmental-organisation-ngo private-sector public-sector social-enterprise',
     'u1-13':'csr vision-statement mission-statement strategic-objective tactical-objective',
     'u1-14':'stakeholder',
-    'u1-15':'merger joint-venture strategic-alliance franchising acquisition',
+    'u1-15':'merger joint-venture strategic-alliance franchising acquisition takeover horizontal-integration vertical-integration',
     'u1-15b':'economies-of-scale diseconomies-of-scale',
     'u1-16':'multinational-corporation-mnc',
-    'u2-21':'human-resource-planning gig-economy',
-    'u2-22':'delegation chain-of-command centralisation span-of-control delayering',
+    'u2-21':'human-resource-planning gig-economy redundancy dismissal',
+    'u2-22':'delegation chain-of-command centralisation decentralisation bureaucracy span-of-control delayering',
     'u2-23':'leadership', 'u2-24':'motivation',
     'unit2-5':'job-enrichment job-enlargement empowerment', 'unit2-6':'labour-turnover appraisal',
+    'u2-25':'organisational-culture culture-clash',
     'u2-26':'formal-communication barrier-to-communication',
+    'u2-27':'collective-bargaining work-to-rule strike lockout conciliation arbitration no-strike-agreement single-union-agreement industrial-democracy',
     'u3-31':'capital-expenditure revenue-expenditure',
     'u3-32':'loan-capital share-capital business-angel',
     'u3-33':'direct-cost indirect-cost-overhead revenue-stream',
     'u3-34':'intangible-asset gross-profit net-profit depreciation',
-    'u3-35':'liquidity', 'u3-37':'working-capital', 'u3-38':'payback-period investment-appraisal', 'unit3-8':'budget variance',
+    'u3-35':'liquidity', 'u3-36':'stock-turnover debtor-days creditor-days gearing-ratio insolvency bankruptcy', 'u3-37':'working-capital', 'u3-38':'payback-period investment-appraisal', 'unit3-8':'budget variance cost-centre profit-centre',
     'u4-41':'marketing market-share market-orientation product-orientation',
     'u4-42':'usp market-segmentation target-market positioning niche-market mass-market',
     'u4-43':'sales-forecasting trend seasonal-variation cyclical-variation random-variation moving-average extrapolation',
     'u4-44':'primary-research secondary-research qualitative-research sample',
-    'u4-45':'marketing-mix brand-loyalty', 'unit4-6':'product-life-cycle', 'unit4-7':'penetration-pricing price-skimming',
+    'u4-45':'marketing-mix brand-loyalty brand-awareness', 'unit4-6':'product-life-cycle product-portfolio extension-strategy',
+    'unit4-7':'penetration-pricing price-skimming loss-leader price-elasticity-of-demand', 'u4-46':'international-marketing global-localisation',
     'u5-51':'operations-management',
     'u5-52':'job-production batch-production mass-flow-production mass-customisation',
     'u5-53':'lean-production kaizen just-in-time-jit cradle-to-cradle quality-control quality-assurance quality-circle benchmarking total-quality-management-tqm',
     'u5-54':'outsourcing-subcontracting offshoring insourcing reshoring',
     'u5-55':'break-even-point contribution margin-of-safety fixed-costs variable-costs target-price',
     'u5-56':'capacity-utilisation just-in-case-jic supply-chain buffer-stock lead-time reorder-level reorder-quantity defect-rate labour-productivity capital-productivity operating-leverage cost-to-buy-cost-to-make',
-    'u5-57':'crisis-management contingency-planning'
+    'u5-57':'crisis-management contingency-planning',
+    'u5-58':'research-and-development-r-and-d incremental-innovation disruptive-innovation patent copyright trademark',
+    'u5-59':'management-information-system-mis data-analytics big-data data-mining cybercrime cloud-computing internet-of-things artificial-intelligence-ai digital-taylorism'
   };
   const notesFor = {};
   Object.keys(NOTES).forEach(id => NOTES[id].split(' ').forEach(term => { notesFor[term] = id; }));
